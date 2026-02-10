@@ -1,5 +1,3 @@
-// All shared TypeScript types — extend these as your API grows
-
 export interface HeroSlide {
   id: number;
   title: string;

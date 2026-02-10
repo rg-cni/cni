@@ -1,5 +1,4 @@
-// Server Component — fetches all data at build/request time
-// Swap the API functions in lib/api.ts to connect real endpoints
+
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { MessageSection } from "@/components/sections/MessageSection";
@@ -21,7 +20,6 @@ import {
 } from "@/lib/api";
 
 export default async function HomePage() {
-  // All fetched in parallel — replace API functions when backend is ready
   const [heroSlides, messages, missions, notices, organizations, news, faqs, stats] =
     await Promise.all([
       getHeroSlides(),
