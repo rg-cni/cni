@@ -1,0 +1,176 @@
+import type {
+  HeroSlide, Message, Mission, Notice,
+  Organization, NewsItem, Faq, Stat
+} from "./types";
+
+export const heroSlides: HeroSlide[] = [
+  {
+    id: 1,
+    title: "Empowering Industries Across Koshi Province",
+    subtitle: "Building a competitive, innovation-driven industrial ecosystem for sustainable growth",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80",
+  },
+  {
+    id: 2,
+    title: "Driving Economic Transformation",
+    subtitle: "Connecting businesses, fostering collaboration, and creating opportunities",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80",
+  },
+  {
+    id: 3,
+    title: "Innovation & Sustainable Development",
+    subtitle: "Pioneering industrial excellence through technology and sustainable practices",
+    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80",
+  },
+];
+
+export const messages: Message[] = [
+  {
+    id: 1,
+    title: "Message from the President",
+    content:
+      "As the President of CNI Koshi Province, I am honored to lead an organization dedicated to fostering industrial growth and economic prosperity in our region. Our commitment to innovation, sustainability, and collaboration continues to drive meaningful change across all sectors. Together with our members and partners, we are building a future where every industry thrives and contributes to the overall development of Koshi Province. I invite all stakeholders to join us in this transformative journey.",
+    staff_name: "Ram Prasad Sharma",
+    designation: "President, CNI Koshi Province",
+  },
+];
+
+export const missions: Mission[] = [
+  {
+    id: 1,
+    icon: "target",
+    title: "ADVOCACY",
+    description:
+      "Championing policies that create a favorable business environment and drive industrial competitiveness across the province.",
+  },
+  {
+    id: 2,
+    icon: "users",
+    title: "COLLABORATION",
+    description:
+      "Fostering partnerships between industries, government, and academia to accelerate innovation and sustainable growth.",
+  },
+  {
+    id: 3,
+    icon: "trending-up",
+    title: "INNOVATION",
+    description:
+      "Promoting technology adoption and research-driven solutions to enhance productivity and global competitiveness.",
+  },
+];
+
+export const notices: Notice[] = [
+  {
+    id: 1,
+    title: "Annual General Meeting scheduled for March 15, 2025",
+    date: "February 28, 2025",
+    isNew: true,
+  },
+  {
+    id: 2,
+    title: "Call for nominations: Executive Committee Members 2025-2027",
+    date: "February 20, 2025",
+    isNew: true,
+  },
+  {
+    id: 3,
+    title: "Industrial Exhibition & Trade Fair – Registration Now Open",
+    date: "February 15, 2025",
+    isNew: false,
+  },
+  {
+    id: 4,
+    title: "Workshop on Export Promotion Strategies for SMEs",
+    date: "February 10, 2025",
+    isNew: false,
+  },
+  {
+    id: 5,
+    title: "New membership benefits and discount programs announced",
+    date: "February 5, 2025",
+    isNew: false,
+  },
+];
+
+export const sisterOrganizations: Organization[] = [
+  { id: 1, name: "Nepal Chamber of Commerce", logo: "🏛️", color: "#1a3a5c" },
+  { id: 2, name: "FNCCI", logo: "🏭", color: "#2a5a8c" },
+  { id: 3, name: "Nepal Bankers Association", logo: "🏦", color: "#c8a85c" },
+  { id: 4, name: "Hotel Association Nepal", logo: "🏨", color: "#1a3a5c" },
+  { id: 5, name: "Garment Association", logo: "👔", color: "#2a5a8c" },
+  { id: 6, name: "IT Association Nepal", logo: "💻", color: "#c8a85c" },
+  { id: 7, name: "Construction Association", logo: "🏗️", color: "#1a3a5c" },
+  { id: 8, name: "Tea & Coffee Association", logo: "🍵", color: "#2a5a8c" },
+  { id: 9, name: "Handicraft Association", logo: "🎨", color: "#c8a85c" },
+  { id: 10, name: "Tourism Board Nepal", logo: "✈️", color: "#1a3a5c" },
+];
+
+export const news: NewsItem[] = [
+  {
+    id: "1",
+    title: "CNI Koshi Province Hosts Regional Industrial Summit 2025",
+    summary:
+      "Over 500 industry leaders gathered for the annual summit focusing on sustainable industrial development and cross-border trade opportunities in Koshi Province.",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    date: "February 25, 2025",
+    category: "Events",
+  },
+  {
+    id: "2",
+    title: "New Industrial Corridor Proposed Along Eastern Highway",
+    summary:
+      "A transformative industrial corridor spanning 120km is being proposed to boost manufacturing capabilities and create thousands of employment opportunities.",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80",
+    date: "February 18, 2025",
+    category: "Development",
+  },
+  {
+    id: "3",
+    title: "Digital Transformation Workshop for SMEs Successfully Concluded",
+    summary:
+      "The three-day workshop equipped over 200 small and medium enterprises with essential digital tools and strategies for business growth.",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    date: "February 12, 2025",
+    category: "Workshop",
+  },
+];
+
+export const faqs: Faq[] = [
+  {
+    id: 1,
+    question: "What is CNI Koshi Province and what does it do?",
+    answer:
+      "CNI Koshi Province is the provincial chapter of the Confederation of Nepalese Industries (CNI). We work to promote industrial growth, advocate for favorable business policies, and foster collaboration among industries within Koshi Province.",
+  },
+  {
+    id: 2,
+    question: "How can I become a member of CNI Koshi Province?",
+    answer:
+      "Membership is open to all registered industries and businesses operating within Koshi Province. You can apply online through our website or visit our office with your business registration documents. Our team will guide you through the process.",
+  },
+  {
+    id: 3,
+    question: "What are the benefits of CNI membership?",
+    answer:
+      "Members enjoy networking opportunities, policy advocacy, business matchmaking services, access to training programs, participation in trade fairs, and representation in government consultations affecting the industrial sector.",
+  },
+  {
+    id: 4,
+    question: "Does CNI Koshi Province offer support for startups?",
+    answer:
+      "Yes, we have dedicated programs for startups including mentorship, incubation support, funding connections, and access to our extensive network of established industries and investors.",
+  },
+  {
+    id: 5,
+    question: "How can I participate in CNI events and programs?",
+    answer:
+      "You can stay updated about our events through our website, social media channels, or by subscribing to our newsletter. Both members and non-members can participate in most of our events and workshops.",
+  },
+];
+
+export const stats: Stat[] = [
+  { label: "Member Industries", value: "500+", icon: "building" },
+  { label: "Years of Service", value: "15+", icon: "calendar" },
+  { label: "Events Organized", value: "200+", icon: "award" },
+  { label: "Districts Covered", value: "14", icon: "map-pin" },
+];
