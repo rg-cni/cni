@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const navLinks = [
   { label: "Home",href: "/" },
   { label: "About",href: "/about" },
+  // { label: "Messages",href: "/messages" },
   { label: "Notices",href: "/notices" },
   { label: "News",href: "/news" },
   { label: "Organizations",href: "/organizations" },

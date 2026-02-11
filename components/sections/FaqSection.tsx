@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, ArrowRight, MessageCircleQuestion } from "lucide-react";
 import type { Faq } from "@/lib/types";
@@ -105,13 +106,13 @@ export function FaqSection({ faqs }: Props) {
               Quick answers to common questions about CNI Koshi Province and our services
             </p>
           </div>
-          <a
-            href="#"
+          <Link
+            href="/faq"
             className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20"
           >
             View All
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </motion.div>
 
         <div className="grid lg:grid-cols-[1fr_380px] gap-12 items-start">
@@ -142,13 +143,13 @@ export function FaqSection({ faqs }: Props) {
               Can&apos;t find the answer you&apos;re looking for? Our team is happy to help you with any
               questions you may have.
             </p>
-            <a
-              href="#contact"
+            <Link
+              href="/faq"
               className="group inline-flex items-center gap-2 w-full justify-center px-6 py-3.5 bg-accent text-primary-dark font-semibold rounded-xl transition-all hover:bg-accent-light hover:shadow-lg"
             >
               Contact Our Team
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
           </motion.div>
         </div>
       </div>

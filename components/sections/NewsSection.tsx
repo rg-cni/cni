@@ -33,13 +33,13 @@ export function NewsSection({ news }: Props) {
               Stay informed with the latest industry updates and developments
             </p>
           </div>
-          <a
-            href="#"
+          <Link
+            href="/news"
             className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20"
           >
             All News
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </motion.div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">

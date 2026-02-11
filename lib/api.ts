@@ -27,6 +27,10 @@ export async function getMessages(): Promise<Message[]> {
   return messages;
 }
 
+export async function getMessageById(id: number): Promise<Message | undefined> {
+  return messages.find((m) => m.id === id);
+}
+
 export async function getMissions(): Promise<Mission[]> {
   return missions;
 }
@@ -56,8 +60,6 @@ export async function getStats(): Promise<Stat[]> {
   return stats;
 }
 export async function getTeamMembers(): Promise<TeamMember[]> {
-  // const res = await fetch(`${API_BASE}/api/team`, { next: { revalidate: 3600 } });
-  // return res.json();
   return teamMembers;
 }
 

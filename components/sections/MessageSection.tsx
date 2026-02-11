@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Quote, ArrowRight } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import type { Message } from "@/lib/types";
 
 interface Props {
@@ -87,13 +88,13 @@ export function MessageSection({ messages }: Props) {
                   <h4 className="text-lg font-bold text-primary">{message.staff_name}</h4>
                   <p className="text-sm text-text-muted">{message.designation}</p>
                 </div>
-                <a
-                  href="#"
+                <Link
+                  href="/messages"
                   className="group inline-flex items-center gap-2 px-5 py-3 text-sm font-semibold text-primary bg-primary/5 rounded-xl transition-all hover:bg-primary hover:text-white"
                 >
                   Past Messages
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                </a>
+                </Link>
               </div>
             </div>
           </motion.div>

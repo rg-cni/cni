@@ -73,3 +73,13 @@ export interface AboutStat {
   label: string;
   value: string;
 }
+export interface Message {
+  id: number;
+  title: string;
+  content: string;
+  staff_name: string;
+  designation: string;
+  image?: string;
+  date?: string;          // e.g. "January 2025"
+  tenure?: string;        // e.g. "2023 – Present"
+}

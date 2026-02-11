@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 import type { Organization } from "@/lib/types";
 
 interface Props {
@@ -34,13 +35,13 @@ export function OrganizationsSection({ organizations }: Props) {
               Shaping brighter futures together through strategic partnerships
             </p>
           </div>
-          <a
-            href="#"
+          <Link
+            href="/organizations"
             className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20"
           >
             View All
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </motion.div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Bell, ArrowRight, Calendar, Sparkles } from "lucide-react";
+import Link from "next/link";
 import type { Notice } from "@/lib/types";
 
 interface Props {
@@ -31,13 +32,13 @@ export function NoticesSection({ notices }: Props) {
               Stay informed with the latest announcements and important updates
             </p>
           </div>
-          <a
-            href="#"
+          <Link
+            href="/notices"
             className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20"
           >
             View All Notices
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
+          </Link>
         </motion.div>
 
         <div className="max-w-4xl">
