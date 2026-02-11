@@ -1,7 +1,6 @@
 import type {
   HeroSlide, Message, Mission, Notice,
-  Organization, NewsItem, Faq, Stat
-} from "./types";
+  Organization, NewsItem, Faq, Stat, TeamMember} from "./types";
 
 export const heroSlides: HeroSlide[] = [
   {
@@ -173,4 +172,58 @@ export const stats: Stat[] = [
   { label: "Years of Service", value: "15+", icon: "calendar" },
   { label: "Events Organized", value: "200+", icon: "award" },
   { label: "Districts Covered", value: "14", icon: "map-pin" },
+];
+
+export const teamMembers: TeamMember[] = [
+  {
+    id: 1,
+    name: "Ram Prasad Sharma",
+    designation: "President",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+    bio: "Leading CNI Koshi Province with a vision to transform the industrial landscape of the region.",
+  },
+  {
+    id: 2,
+    name: "Sunita Rai",
+    designation: "Vice President",
+    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80",
+    bio: "Championing women entrepreneurship and sustainable business practices across the province.",
+  },
+  {
+    id: 3,
+    name: "Bikram Thapa",
+    designation: "General Secretary",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    bio: "Coordinating inter-industry collaborations and government liaisons for policy reforms.",
+  },
+  {
+    id: 4,
+    name: "Anita Karki",
+    designation: "Treasurer",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    bio: "Ensuring financial transparency and strategic allocation of resources for maximum impact.",
+  },
+  {
+    id: 5,
+    name: "Deepak Mishra",
+    designation: "Executive Member",
+    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+    bio: "Driving digital transformation initiatives across member industries.",
+  },
+  {
+    id: 6,
+    name: "Puja Shrestha",
+    designation: "Executive Member",
+    image: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=400&q=80",
+    bio: "Specializing in export promotion and international trade facilitation for SMEs.",
+  },
+];
+
+export const aboutStats = [
+  { label: "Member Industries", value: "500+" },
+  { label: "Years of Service", value: "15+" },
+  { label: "Events Organized", value: "200+" },
+  { label: "Districts Covered", value: "14" },
+  { label: "Policy Reforms Advocated", value: "40+" },
+  { label: "Training Programs", value: "120+" },
 ];

@@ -6,12 +6,12 @@ import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { label: "Home", href: "#hero" },
-  { label: "About", href: "#mission" },
-  { label: "Notices", href: "#notices" },
-  { label: "News", href: "#news" },
-  { label: "Organizations", href: "#organizations" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home",href: "/" },
+  { label: "About",href: "/about" },
+  { label: "Notices",href: "/notices" },
+  { label: "News",href: "/news" },
+  { label: "Organizations",href: "/organizations" },
+  { label: "FAQ",href: "/faq" },
 ];
 
 export function Navbar() {
@@ -66,7 +66,7 @@ export function Navbar() {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:bg-white/10 ${
@@ -76,9 +76,9 @@ export function Navbar() {
                 }`}
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
-            <a
+            <Link
               href="#contact"
               className={`ml-3 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
                 scrolled
@@ -87,7 +87,7 @@ export function Navbar() {
               }`}
             >
               Contact Us
-            </a>
+            </Link>
           </div>
 
           {/* Mobile toggle */}

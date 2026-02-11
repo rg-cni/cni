@@ -7,10 +7,12 @@ import {
   news,
   faqs,
   stats,
+  teamMembers,
+  aboutStats,
 } from "./data";
 import type {
   HeroSlide, Message, Mission, Notice,
-  Organization, NewsItem, Faq, Stat,
+  Organization, NewsItem, Faq, Stat,TeamMember, AboutStat
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
@@ -52,4 +54,13 @@ export async function getFaqs(): Promise<Faq[]> {
 
 export async function getStats(): Promise<Stat[]> {
   return stats;
+}
+export async function getTeamMembers(): Promise<TeamMember[]> {
+  // const res = await fetch(`${API_BASE}/api/team`, { next: { revalidate: 3600 } });
+  // return res.json();
+  return teamMembers;
+}
+
+export async function getAboutStats(): Promise<AboutStat[]> {
+  return aboutStats;
 }

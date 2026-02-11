@@ -57,3 +57,19 @@ export interface Stat {
   value: string;
   icon: string;
 }
+export interface TeamMember {
+  id: number;
+  name: string;
+  designation: string;
+  image?: string;
+  bio?: string;
+  socials?: {
+    linkedin?: string;
+    twitter?: string;
+  };
+}
+
+export interface AboutStat {
+  label: string;
+  value: string;
+}
