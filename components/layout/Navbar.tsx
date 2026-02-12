@@ -2,17 +2,47 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { NavDropdown, type DropdownItem } from "./NavDropdown";
+import { sisterOrganizations } from "@/lib/data";
 
-const navLinks = [
-  { label: "Home",href: "/" },
-  { label: "About",href: "/about" },
-  // { label: "Messages",href: "/messages" },
-  { label: "Notices",href: "/notices" },
-  { label: "News",href: "/news" },
-  { label: "Organizations",href: "/organizations" },
-  { label: "FAQ",href: "/faq" },
+// Navigation structure with dropdowns
+const navStructure = [
+  { label: "Home", href: "/" },
+  {
+    label: "About",
+    dropdown: [
+      { label: "Mission & Values", href: "/about#mission" },
+      { label: "Our Team", href: "/about/team" },
+    ],
+  },
+  // { label: "Messages", href: "/messages" },
+  {
+    label: "News & Notices",
+    dropdown: [
+      { label: "All", href: "/news-notices" },
+      { label: "News", href: "/news-notices?filter=news" },
+      { label: "Notices", href: "/news-notices?filter=notice" },
+      { label: "Announcements", href: "/news-notices?filter=announcement" },
+    ],
+  },
+  {
+    label: "Organizations",
+    dropdown: sisterOrganizations.map((org) => ({
+      label: org.name,
+      href: org.website ?? "#",
+      external: !!org.website,
+    })),
+  },
+  {
+    label: "Media",
+    dropdown: [
+      { label: "Photo Gallery", href: "/media/photos" },
+      { label: "Video Gallery", href: "/media/videos" },
+    ],
+  },
+  { label: "FAQ", href: "/faq" },
 ];
 
 export function Navbar() {
@@ -66,20 +96,29 @@ export function Navbar() {
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:bg-white/10 ${
-                  scrolled
-                    ? "text-gray-700 hover:text-primary hover:bg-primary/5"
-                    : "text-white/90 hover:text-white"
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
+            {navStructure.map((item) =>
+              item.dropdown ? (
+                <NavDropdown
+                  key={item.label}
+                  label={item.label}
+                  items={item.dropdown as DropdownItem[]}
+                  scrolled={scrolled}
+                />
+              ) : (
+                <Link
+                  key={item.label}
+                  href={item.href!}
+                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:bg-white/10 ${
+                    scrolled
+                      ? "text-gray-700 hover:text-primary hover:bg-primary/5"
+                      : "text-white/90 hover:text-white"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ),
+            )}
+            <a
               href="#contact"
               className={`ml-3 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
                 scrolled
@@ -88,7 +127,7 @@ export function Navbar() {
               }`}
             >
               Contact Us
-            </Link>
+            </a>
           </div>
 
           {/* Mobile toggle */}
@@ -112,16 +151,25 @@ export function Navbar() {
             exit={{ opacity: 0, height: 0 }}
             className="lg:hidden bg-white border-t shadow-xl overflow-hidden"
           >
-            <div className="px-4 py-4 space-y-1">
-              {navLinks.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="block px-4 py-3 text-gray-700 font-medium rounded-lg hover:bg-primary/5 hover:text-primary transition-colors"
-                >
-                  {link.label}
-                </a>
+            <div className="px-4 py-4 space-y-1 max-h-[70vh] overflow-y-auto">
+              {navStructure.map((item) => (
+                <div key={item.label}>
+                  {item.dropdown ? (
+                    <MobileDropdown
+                      label={item.label}
+                      items={item.dropdown as DropdownItem[]}
+                      onClose={() => setMobileOpen(false)}
+                    />
+                  ) : (
+                    <Link
+                      href={item.href!}
+                      onClick={() => setMobileOpen(false)}
+                      className="block px-4 py-3 text-gray-700 font-medium rounded-lg hover:bg-primary/5 hover:text-primary transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </div>
               ))}
               <a
                 href="#contact"
@@ -135,5 +183,69 @@ export function Navbar() {
         )}
       </AnimatePresence>
     </nav>
+  );
+}
+
+/* Mobile dropdown accordion */
+function MobileDropdown({
+  label,
+  items,
+  onClose,
+}: {
+  label: string;
+  items: DropdownItem[];
+  onClose: () => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between px-4 py-3 text-gray-700 font-medium rounded-lg hover:bg-primary/5 transition-colors"
+      >
+        {label}
+        <ChevronDown
+          size={16}
+          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+        />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="pl-4 py-2 space-y-1">
+              {items.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={onClose}
+                    className="block px-4 py-2 text-sm text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={onClose}
+                    className="block px-4 py-2 text-sm text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+                  >
+                    {item.label}
+                  </Link>
+                ),
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
   );
 }

@@ -92,7 +92,7 @@ export function MissionSection({ missions }: Props) {
                   />
                 </div>
               </div>
-              <div className="overflow-hidden group rounded-2xl shadow-lg mt-8">
+              <div className="overflow-hidden group rounded-2xl shadow-lg mt-4 mb-4">
                 <Image
                   src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?w=400&q=80"
                   width={400} height={500}

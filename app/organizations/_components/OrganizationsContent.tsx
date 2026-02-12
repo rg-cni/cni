@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { Search, Inbox } from "lucide-react";
-import { OrgCard } from "@/components/ui/OrgCard";
-import type { Organization } from "@/lib/types";
+import Image from "next/image";
 import Link from "next/link";
-import { section } from "framer-motion/client";
+import { Search, Inbox, Calendar, ArrowRight, ExternalLink } from "lucide-react";
+import type { Organization } from "@/lib/types";
 
 interface Props {
   organizations: Organization[];
@@ -52,9 +51,94 @@ export function OrganizationsContent({ organizations }: Props) {
 
         {/* Grid */}
         {filtered.length > 0 ? (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((org, i) => (
-              <OrgCard key={org.id} org={org} index={i} />
+              <motion.article
+                key={org.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+                className="group flex flex-col h-full bg-white rounded-2xl border border-gray-100 overflow-hidden transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-transparent"
+              >
+                {/* Image */}
+                <div className="relative overflow-hidden h-48">
+                  <Image
+                    src={org.image ?? "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80"}
+                    alt={org.name}
+                    width={600}
+                    height={192}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+                  
+                  {/* Logo overlay */}
+                  <div className="absolute bottom-4 left-4 w-16 h-16 rounded-2xl bg-white shadow-lg flex items-center justify-center text-4xl">
+                    {org.logo}
+                  </div>
+
+                  {/* Category badge */}
+                  {org.category && (
+                    <div className="absolute top-4 right-4">
+                      <span className="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-black/30 backdrop-blur-sm rounded-lg border border-white/20">
+                        {org.category}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                {/* Content */}
+                <div className="flex flex-col flex-1 p-6">
+                  {/* Name */}
+                  <h3 className="mb-2 text-lg font-bold text-gray-800 group-hover:text-primary transition-colors leading-snug line-clamp-2">
+                    {org.name}
+                  </h3>
+
+                  {/* Established */}
+                  {org.established && (
+                    <div className="flex items-center gap-2 mb-3 text-sm text-text-muted">
+                      <Calendar size={14} />
+                      Est. {org.established}
+                    </div>
+                  )}
+
+                  {/* Description */}
+                  {org.description && (
+                    <p className="mb-6 text-sm leading-relaxed text-text-muted line-clamp-3 flex-1">
+                      {org.description}
+                    </p>
+                  )}
+
+                  {/* Footer */}
+                  <div className="mt-auto pt-4 border-t border-gray-50">
+                    {org.website ? (
+                      <Link
+                        href={org.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-accent"
+                      >
+                        Visit Website
+                        <ExternalLink
+                          size={14}
+                          className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
+                        />
+                      </Link>
+                    ) : (
+                      <Link
+                        href={`/organizations/${org.id}`}
+                        className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-accent"
+                      >
+                        Learn More
+                        <ArrowRight
+                          size={16}
+                          className="transition-transform group-hover/link:translate-x-1"
+                        />
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
             ))}
           </div>
         ) : (
@@ -77,16 +161,22 @@ export function OrganizationsContent({ organizations }: Props) {
           transition={{ duration: 0.6 }}
           className="mt-20 rounded-2xl bg-gradient-to-r from-primary to-primary-dark p-10 text-white text-center relative overflow-hidden"
         >
-          <div className="absolute inset-0 opacity-[0.05]" style={{ backgroundImage: `radial-gradient(circle, #fff 1px, transparent 1px)`, backgroundSize: "28px 28px" }} />
+          <div
+            className="absolute inset-0 opacity-[0.05]"
+            style={{
+              backgroundImage: `radial-gradient(circle, #fff 1px, transparent 1px)`,
+              backgroundSize: "28px 28px",
+            }}
+          />
           <h3 className="font-display text-2xl font-bold mb-3 relative">
             Is your organization not listed?
           </h3>
           <p className="text-white/70 mb-6 max-w-md mx-auto text-sm relative">
-            We welcome new partnerships and collaborations. Reach out to us to explore how we can grow together.
+            We welcome new partnerships and collaborations. Reach out to us to explore
+            how we can grow together.
           </p>
-          
           <Link
-            href="/contact"
+            href="#contact"
             className="inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-primary-dark font-semibold rounded-xl hover:bg-accent-light transition-all hover:shadow-lg relative"
           >
             Get in Touch

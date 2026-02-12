@@ -176,7 +176,7 @@ export function AboutContent({ missions, team, stats }: Props) {
               description="The dedicated leaders steering CNI Koshi Province forward."
             />
             <Link
-              href="/about/team"
+              href="/about/team" // ← Update this link
               className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl transition-all hover:bg-primary-dark hover:shadow-lg hover:shadow-primary/20 mb-14"
             >
               View Full Team

@@ -1,6 +1,7 @@
 import type {
-  HeroSlide, Message, Mission, Notice,
-  Organization, NewsItem, Faq, Stat, TeamMember} from "./types";
+  HeroSlide, Message, Mission, NewsNoticeItem,
+  Organization, NewsItem, Faq, Stat, TeamMember,
+  Notice,PhotoAlbum, Video,Photo,Staff} from "./types";
 
 export const heroSlides: HeroSlide[] = [
   {
@@ -127,18 +128,18 @@ export const notices: Notice[] = [
   },
 ];
 
-export const sisterOrganizations: Organization[] = [
-  { id: 1, name: "Nepal Chamber of Commerce", logo: "🏛️", color: "#1a3a5c" },
-  { id: 2, name: "FNCCI", logo: "🏭", color: "#2a5a8c" },
-  { id: 3, name: "Nepal Bankers Association", logo: "🏦", color: "#c8a85c" },
-  { id: 4, name: "Hotel Association Nepal", logo: "🏨", color: "#1a3a5c" },
-  { id: 5, name: "Garment Association", logo: "👔", color: "#2a5a8c" },
-  { id: 6, name: "IT Association Nepal", logo: "💻", color: "#c8a85c" },
-  { id: 7, name: "Construction Association", logo: "🏗️", color: "#1a3a5c" },
-  { id: 8, name: "Tea & Coffee Association", logo: "🍵", color: "#2a5a8c" },
-  { id: 9, name: "Handicraft Association", logo: "🎨", color: "#c8a85c" },
-  { id: 10, name: "Tourism Board Nepal", logo: "✈️", color: "#1a3a5c" },
-];
+// export const sisterOrganizations: Organization[] = [
+//   { id: 1, name: "Nepal Chamber of Commerce", logo: "🏛️", color: "#1a3a5c" },
+//   { id: 2, name: "FNCCI", logo: "🏭", color: "#2a5a8c" },
+//   { id: 3, name: "Nepal Bankers Association", logo: "🏦", color: "#c8a85c" },
+//   { id: 4, name: "Hotel Association Nepal", logo: "🏨", color: "#1a3a5c" },
+//   { id: 5, name: "Garment Association", logo: "👔", color: "#2a5a8c" },
+//   { id: 6, name: "IT Association Nepal", logo: "💻", color: "#c8a85c" },
+//   { id: 7, name: "Construction Association", logo: "🏗️", color: "#1a3a5c" },
+//   { id: 8, name: "Tea & Coffee Association", logo: "🍵", color: "#2a5a8c" },
+//   { id: 9, name: "Handicraft Association", logo: "🎨", color: "#c8a85c" },
+//   { id: 10, name: "Tourism Board Nepal", logo: "✈️", color: "#1a3a5c" },
+// ];
 
 export const news: NewsItem[] = [
   {
@@ -203,6 +204,93 @@ export const faqs: Faq[] = [
   },
 ];
 
+// Add to existing lib/data.ts
+
+import type { Staff } from "./types";
+
+export const staff: Staff[] = [
+  {
+    id: 1,
+    name: "Ghanashyam Ojha",
+    designation: "Director General",
+    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+    email: "dg@cni.org.np",
+    phone: "5111122",
+    address: "Thapathali",
+    order: 1,
+  },
+  {
+    id: 2,
+    name: "Megh Nath Neupane",
+    designation: "Sr. Advisor",
+    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    email: "megh.neupane@cni.org.np",
+    phone: "5111123",
+    address: "Biratnagar",
+    order: 2,
+  },
+  {
+    id: 3,
+    name: "Rajeev Majgaiyan",
+    designation: "Sr. Director",
+    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+    email: "Rajeev@cni.org.np",
+    phone: "5111124",
+    address: "Biratnagar",
+    order: 3,
+  },
+  {
+    id: 4,
+    name: "Prayasha K.C.",
+    designation: "Director",
+    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    email: "prayasha@cni.org.np",
+    phone: "5111125",
+    address: "Biratnagar",
+    order: 4,
+  },
+  {
+    id: 5,
+    name: "Bishnu Prasad Adhikari",
+    designation: "Director",
+    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    email: "bishnu.adhikari@cni.org.np",
+    phone: "5111122",
+    address: "Thapathali",
+    order: 5,
+  },
+  {
+    id: 6,
+    name: "Niraj Pradhan",
+    designation: "Manager",
+    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    email: "niraj@cni.org.np",
+    phone: "5111126",
+    address: "Biratnagar",
+    order: 6,
+  },
+  {
+    id: 7,
+    name: "Madhav Bista",
+    designation: "Senior Officer",
+    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
+    email: "madhav@cni.org.np",
+    phone: "5111127",
+    address: "Biratnagar",
+    order: 7,
+  },
+  {
+    id: 8,
+    name: "Anjali Shrestha",
+    designation: "Communications Officer",
+    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80",
+    email: "anjali@cni.org.np",
+    phone: "5111128",
+    address: "Biratnagar",
+    order: 8,
+  },
+];
+
 export const stats: Stat[] = [
   { label: "Member Industries", value: "500+", icon: "building" },
   { label: "Years of Service", value: "15+", icon: "calendar" },
@@ -263,3 +351,398 @@ export const aboutStats = [
   { label: "Policy Reforms Advocated", value: "40+" },
   { label: "Training Programs", value: "120+" },
 ];
+
+export const newsNotices: NewsNoticeItem[] = [
+  // ── News items ──
+  {
+    id: "1",
+    title: "CNI Koshi Province Hosts Regional Industrial Summit 2025",
+    summary:
+      "Over 500 industry leaders gathered for the annual summit focusing on sustainable industrial development and cross-border trade opportunities in Koshi Province.",
+    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    date: "February 25, 2025",
+    category: "News",
+    slug: "regional-industrial-summit-2025",
+  },
+  {
+    id: "2",
+    title: "New Industrial Corridor Proposed Along Eastern Highway",
+    summary:
+      "A transformative industrial corridor spanning 120km is being proposed to boost manufacturing capabilities and create thousands of employment opportunities.",
+    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80",
+    date: "February 18, 2025",
+    category: "News",
+    slug: "new-industrial-corridor-eastern-highway",
+  },
+  {
+    id: "3",
+    title: "Digital Transformation Workshop for SMEs Successfully Concluded",
+    summary:
+      "The three-day workshop equipped over 200 small and medium enterprises with essential digital tools and strategies for business growth.",
+    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    date: "February 12, 2025",
+    category: "News",
+    slug: "digital-transformation-workshop-smes",
+  },
+
+  // ── Notice items ──
+  {
+    id: "4",
+    title: "Annual General Meeting scheduled for March 15, 2025",
+    summary:
+      "All members are cordially invited to attend the Annual General Meeting. Agenda includes financial reports, committee elections, and strategic planning for 2025-26.",
+    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+    date: "February 28, 2025",
+    category: "Notice",
+    isNew: true,
+    slug: "annual-general-meeting-2025",
+  },
+  {
+    id: "5",
+    title: "Call for nominations: Executive Committee Members 2025-2027",
+    summary:
+      "Nominations are now open for the upcoming Executive Committee elections. Interested members can submit their applications by March 10, 2025.",
+    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80",
+    date: "February 20, 2025",
+    category: "Notice",
+    isNew: true,
+    slug: "executive-committee-nominations",
+  },
+  {
+    id: "6",
+    title: "Industrial Exhibition & Trade Fair — Registration Now Open",
+    summary:
+      "The annual Industrial Exhibition will be held from April 5-8, 2025. Early bird registration available until March 5th with special discount rates.",
+    image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
+    date: "February 15, 2025",
+    category: "Notice",
+    slug: "industrial-exhibition-trade-fair-2025",
+  },
+
+  // ── Announcement items ──
+  {
+    id: "7",
+    title: "New Membership Benefits Package Launched",
+    summary:
+      "CNI Koshi Province is pleased to announce an enhanced membership benefits package including priority access to government tenders, free legal consultations, and subsidized training programs.",
+    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+    date: "February 10, 2025",
+    category: "Announcement",
+    isNew: true,
+    slug: "new-membership-benefits-2025",
+  },
+  {
+    id: "8",
+    title: "Partnership Announcement: CNI & Nepal Rastra Bank",
+    summary:
+      "CNI Koshi Province has signed an MoU with Nepal Rastra Bank to facilitate easier access to credit facilities for member industries, especially SMEs and startups.",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+    date: "February 5, 2025",
+    category: "Announcement",
+    slug: "partnership-nrb-credit-facility",
+  },
+  {
+    id: "9",
+    title: "Office Relocation Notice: New CNI Koshi Headquarters",
+    summary:
+      "Our new office at Koshi Trade Center, Biratnagar will be operational from March 1, 2025. The facility features modern meeting halls, co-working spaces, and member lounges.",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+    date: "January 28, 2025",
+    category: "Announcement",
+    slug: "office-relocation-new-headquarters",
+  },
+];
+
+// UPDATE sisterOrganizations with richer data for card display
+export const sisterOrganizations: Organization[] = [
+  {
+    id: 1,
+    name: "Federation of Nepalese Chambers of Commerce and Industry (FNCCI)",
+    logo: "🏭",
+    color: "#1a3a5c",
+    website: "https://www.fncci.org",
+    description:
+      "The apex body of the private sector in Nepal, representing over 200,000 businesses across all seven provinces.",
+    established: "1965",
+    category: "Chamber of Commerce",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+  },
+  {
+    id: 2,
+    name: "Nepal Chamber of Commerce",
+    logo: "🏛️",
+    color: "#2a5a8c",
+    website: "https://www.nepalchamber.org",
+    description:
+      "Leading chamber promoting trade, commerce, and industry development through policy advocacy and business networking.",
+    established: "1952",
+    category: "Chamber of Commerce",
+    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+  },
+  {
+    id: 3,
+    name: "Nepal Bankers Association",
+    logo: "🏦",
+    color: "#c8a85c",
+    website: "https://www.nba.org.np",
+    description:
+      "Association of commercial banks working to strengthen the banking sector and promote financial literacy nationwide.",
+    established: "1974",
+    category: "Financial Sector",
+    image: "https://images.unsplash.com/photo-1541354329998-14f9df1f587c?w=600&q=80",
+  },
+  {
+    id: 4,
+    name: "Hotel Association Nepal (HAN)",
+    logo: "🏨",
+    color: "#1a3a5c",
+    website: "https://www.han.org.np",
+    description:
+      "Representing Nepal's hospitality industry, promoting tourism infrastructure and service excellence standards.",
+    established: "1968",
+    category: "Tourism & Hospitality",
+    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80",
+  },
+  {
+    id: 5,
+    name: "Garment Association Nepal (GAN)",
+    logo: "👔",
+    color: "#2a5a8c",
+    website: "#",
+    description:
+      "Leading association of garment manufacturers and exporters, advocating for textile industry growth and export expansion.",
+    established: "1984",
+    category: "Manufacturing",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80",
+  },
+  {
+    id: 6,
+    name: "Computer Association of Nepal (CAN)",
+    logo: "💻",
+    color: "#c8a85c",
+    website: "https://www.can.org.np",
+    description:
+      "Nepal's premier ICT industry association driving digital transformation and technology innovation initiatives.",
+    established: "1992",
+    category: "Technology",
+    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80",
+  },
+  {
+    id: 7,
+    name: "Federation of Contractors Association of Nepal (FCAN)",
+    logo: "🏗️",
+    color: "#1a3a5c",
+    website: "#",
+    description:
+      "Representing construction contractors nationwide, ensuring quality standards and timely project delivery.",
+    established: "1978",
+    category: "Construction",
+    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80",
+  },
+  {
+    id: 8,
+    name: "Nepal Tea & Coffee Development Board",
+    logo: "🍵",
+    color: "#2a5a8c",
+    website: "#",
+    description:
+      "Promoting Nepal's tea and coffee industry through quality enhancement, market linkages, and farmer support programs.",
+    established: "1993",
+    category: "Agriculture & Processing",
+    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
+  },
+  {
+    id: 9,
+    name: "Federation of Handicraft Associations of Nepal (FHAN)",
+    logo: "🎨",
+    color: "#c8a85c",
+    website: "#",
+    description:
+      "Preserving Nepal's rich handicraft heritage while opening global markets for artisan communities.",
+    established: "1986",
+    category: "Handicrafts & Arts",
+    image: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=600&q=80",
+  },
+  {
+    id: 10,
+    name: "Nepal Tourism Board",
+    logo: "✈️",
+    color: "#1a3a5c",
+    website: "https://www.welcomenepal.com",
+    description:
+      "National tourism organization promoting Nepal as a premier tourist destination with sustainable tourism practices.",
+    established: "1998",
+    category: "Tourism & Hospitality",
+    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+  },
+];
+
+export const photoAlbums: PhotoAlbum[] = [
+  {
+    id: "1",
+    title: "1st Budget Watch FY-82/83",
+    description: "Budget analysis and policy discussion event with industry leaders and government representatives.",
+    date: "February 15, 2083",
+    coverImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    thumbnailImages: [
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80",
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
+    ],
+    totalPhotos: 24,
+    slug: "budget-watch-fy-82-83",
+  },
+  {
+    id: "2",
+    title: "21st Annual General Meeting",
+    description: "Members gathering for the 21st AGM, featuring committee elections, financial reports, and strategic planning sessions.",
+    date: "January 28, 2083",
+    coverImage: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80",
+    thumbnailImages: [
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
+      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=400&q=80",
+    ],
+    totalPhotos: 36,
+    slug: "21st-annual-general-meeting",
+  },
+  {
+    id: "3",
+    title: "Industrial Exhibition & Trade Fair 2024",
+    description: "Showcasing innovations from member industries, networking opportunities, and product demonstrations.",
+    date: "December 10, 2082",
+    coverImage: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80",
+    thumbnailImages: [
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80",
+    ],
+    totalPhotos: 48,
+    slug: "industrial-exhibition-trade-fair-2024",
+  },
+  {
+    id: "4",
+    title: "Digital Transformation Workshop",
+    description: "Three-day intensive training on digital tools and strategies for SME growth.",
+    date: "November 20, 2082",
+    coverImage: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    thumbnailImages: [
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
+    ],
+    totalPhotos: 18,
+    slug: "digital-transformation-workshop",
+  },
+  {
+    id: "5",
+    title: "Youth Entrepreneurship Summit",
+    description: "Empowering young entrepreneurs through mentorship, funding opportunities, and networking.",
+    date: "October 5, 2082",
+    coverImage: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80",
+    thumbnailImages: [
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&q=80",
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80",
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
+    ],
+    totalPhotos: 30,
+    slug: "youth-entrepreneurship-summit",
+  },
+  {
+    id: "6",
+    title: "Infrastructure Development Roundtable",
+    description: "Discussion on industrial infrastructure needs with government stakeholders.",
+    date: "September 12, 2082",
+    coverImage: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    thumbnailImages: [
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80",
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
+    ],
+    totalPhotos: 15,
+    slug: "infrastructure-development-roundtable",
+  },
+];
+
+export const videos: Video[] = [
+  {
+    id: "1",
+    title: "CNI Koshi Province 2024 Year in Review",
+    description: "Highlights of our achievements, events, and impact throughout 2024.",
+    thumbnailUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    date: "January 15, 2025",
+    duration: "8:45",
+    category: "Annual Review",
+  },
+  {
+    id: "2",
+    title: "Industrial Summit 2025 Keynote",
+    description: "President's keynote address on sustainable industrial growth strategies.",
+    thumbnailUrl: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    date: "February 25, 2025",
+    duration: "12:30",
+    category: "Events",
+  },
+  {
+    id: "3",
+    title: "Member Success Story: Tech Innovation Hub",
+    description: "How one of our member companies transformed through digital adoption.",
+    thumbnailUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    date: "February 18, 2025",
+    duration: "6:20",
+    category: "Success Stories",
+  },
+  {
+    id: "4",
+    title: "Export Promotion Workshop Highlights",
+    description: "Key takeaways from our workshop on international market access.",
+    thumbnailUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    date: "February 10, 2025",
+    duration: "5:15",
+    category: "Workshops",
+  },
+  {
+    id: "5",
+    title: "Infrastructure Development Interview",
+    description: "Interview with the provincial minister on industrial corridor plans.",
+    thumbnailUrl: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    date: "January 28, 2025",
+    duration: "15:40",
+    category: "Interviews",
+  },
+  {
+    id: "6",
+    title: "New Membership Benefits Overview",
+    description: "Tour of the new CNI facilities and member benefits package.",
+    thumbnailUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+    videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
+    date: "January 20, 2025",
+    duration: "4:50",
+    category: "Announcements",
+  },
+];
+
+// Generate photos for each album (in real app, these come from API)
+export function getAlbumPhotos(albumId: string): Photo[] {
+  const album = photoAlbums.find((a) => a.id === albumId);
+  if (!album) return [];
+
+  // Generate dummy photos based on album's totalPhotos
+  return Array.from({ length: album.totalPhotos }, (_, i) => ({
+    id: `${albumId}-photo-${i + 1}`,
+    url: album.thumbnailImages[i % album.thumbnailImages.length],
+    caption: `Photo ${i + 1} from ${album.title}`,
+    albumId,
+  }));
+}

@@ -34,6 +34,10 @@ export interface Organization {
   logo: string;
   color: string;
   website?: string;
+  description?: string;   
+  established?: string;      
+  category?: string;         
+  image?: string;            
 }
 
 export interface NewsItem {
@@ -82,4 +86,58 @@ export interface Message {
   image?: string;
   date?: string;          // e.g. "January 2025"
   tenure?: string;        // e.g. "2023 – Present"
+}
+
+export type NewsNoticeCategory = "News" | "Notice" | "Announcement";
+
+export interface NewsNoticeItem {
+  id: string;
+  title: string;
+  summary: string;
+  image?: string;
+  date: string;
+  category: NewsNoticeCategory;
+  isNew?: boolean;
+  slug?: string;
+}
+
+export interface PhotoAlbum {
+  id: string;
+  title: string;
+  description: string;
+  date: string;
+  coverImage: string;
+  thumbnailImages: string[];  // Preview images (4 shown on album card)
+  totalPhotos: number;
+  slug: string;
+}
+
+export interface Photo {
+  id: string;
+  url: string;
+  caption?: string;
+  albumId: string;
+}
+
+export interface Video {
+  id: string;
+  title: string;
+  description: string;
+  thumbnailUrl: string;
+  videoUrl: string;        // YouTube embed or video file URL
+  date: string;
+  duration?: string;       // e.g., "5:32"
+  category?: string;       // e.g., "Events", "Workshops", "Interviews"
+}
+
+export interface Staff {
+  id: number;
+  name: string;
+  designation: string;
+  image?: string;
+  email?: string;
+  phone?: string;
+  address?: string;
+  bio?: string;
+  order: number;  // for custom ordering
 }
