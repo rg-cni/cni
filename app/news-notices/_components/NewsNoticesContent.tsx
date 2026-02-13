@@ -1,5 +1,4 @@
 "use client";
-
 import { useState, useMemo, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
@@ -14,7 +13,6 @@ interface Props {
 }
 
 const categories = ["All", "News", "Notice", "Announcement"] as const;
-
 export function NewsNoticesContent({ items }: Props) {
   const searchParams = useSearchParams();
   const filterParam = searchParams.get("filter");

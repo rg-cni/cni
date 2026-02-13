@@ -2,6 +2,7 @@ import { PageHero } from "@/components/layout/PageHero";
 
 import { getNewsNotices } from "@/lib/api";
 import { NewsNoticesContent } from "./_components/NewsNoticesContent";
+import { Suspense } from "react";
 
 export const metadata = {
   title: "News & Notices | CNI Koshi Province",
@@ -11,7 +12,7 @@ export const metadata = {
 
 export default async function NewsNoticesPage() {
   const items = await getNewsNotices();
-  
+
   return (
     <>
       <PageHero
@@ -20,7 +21,17 @@ export default async function NewsNoticesPage() {
         description="Latest updates, official notices, and announcements from CNI Koshi Province."
         breadcrumbs={[{ label: "News & Notices" }]}
       />
-      <NewsNoticesContent items={items} />
+      <Suspense
+        fallback={
+          <>
+            <div className="flex items-center justify-center h-64">
+              <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+            </div>
+          </>
+        }
+      >
+        <NewsNoticesContent items={items} />
+      </Suspense>
     </>
   );
 }
