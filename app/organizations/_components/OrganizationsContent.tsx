@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Inbox, Calendar, ArrowRight, ExternalLink } from "lucide-react";
+import { Search, Inbox, Calendar, ArrowRight } from "lucide-react";
 import type { Organization } from "@/lib/types";
 
 interface Props {
@@ -15,7 +15,7 @@ export function OrganizationsContent({ organizations }: Props) {
   const [search, setSearch] = useState("");
 
   const filtered = organizations.filter((o) =>
-    o.name.toLowerCase().includes(search.toLowerCase())
+    o.name.toLowerCase().includes(search.toLowerCase()),
   );
 
   return (
@@ -64,14 +64,17 @@ export function OrganizationsContent({ organizations }: Props) {
                 {/* Image */}
                 <div className="relative overflow-hidden h-48">
                   <Image
-                    src={org.image ?? "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80"}
+                    src={
+                      org.image ??
+                      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80"
+                    }
                     alt={org.name}
                     width={600}
                     height={192}
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-                  
+
                   {/* Logo overlay */}
                   <div className="absolute bottom-4 left-4 w-16 h-16 rounded-2xl bg-white shadow-lg flex items-center justify-center text-4xl">
                     {org.logo}
@@ -109,33 +112,18 @@ export function OrganizationsContent({ organizations }: Props) {
                     </p>
                   )}
 
-                  {/* Footer */}
+                  {/* Footer - UPDATED BUTTON */}
                   <div className="mt-auto pt-4 border-t border-gray-50">
-                    {org.website ? (
-                      <Link
-                        href={org.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-accent"
-                      >
-                        Visit Website
-                        <ExternalLink
-                          size={14}
-                          className="transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                        />
-                      </Link>
-                    ) : (
-                      <Link
-                        href={`/organizations/${org.id}`}
-                        className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-accent"
-                      >
-                        Learn More
-                        <ArrowRight
-                          size={16}
-                          className="transition-transform group-hover/link:translate-x-1"
-                        />
-                      </Link>
-                    )}
+                    <Link
+                      href={`/organizations/${org.slug}`}
+                      className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-accent"
+                    >
+                      View Details
+                      <ArrowRight
+                        size={16}
+                        className="transition-transform group-hover/link:translate-x-1"
+                      />
+                    </Link>
                   </div>
                 </div>
               </motion.article>
@@ -148,7 +136,9 @@ export function OrganizationsContent({ organizations }: Props) {
             className="text-center py-24 text-text-muted"
           >
             <Inbox size={44} className="mx-auto mb-4 text-gray-300" />
-            <p className="font-semibold text-gray-500">No organizations found</p>
+            <p className="font-semibold text-gray-500">
+              No organizations found
+            </p>
             <p className="text-sm mt-1">Try a different search term</p>
           </motion.div>
         )}
@@ -172,8 +162,8 @@ export function OrganizationsContent({ organizations }: Props) {
             Is your organization not listed?
           </h3>
           <p className="text-white/70 mb-6 max-w-md mx-auto text-sm relative">
-            We welcome new partnerships and collaborations. Reach out to us to explore
-            how we can grow together.
+            We welcome new partnerships and collaborations. Reach out to us to
+            explore how we can grow together.
           </p>
           <Link
             href="#contact"

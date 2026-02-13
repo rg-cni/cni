@@ -57,11 +57,13 @@ export async function getNotices(): Promise<Notice[]> {
 }
 
 export async function getOrganizations(): Promise<Organization[]> {
-  // const res = await fetch(`${API_BASE}/api/organizations`, {
-  //   next: { revalidate: 86400 }
-  // });
-  // return res.json();
   return sisterOrganizations;
+}
+
+export async function getOrganizationBySlug(
+  slug: string,
+): Promise<Organization | undefined> {
+  return sisterOrganizations.find((org) => org.slug === slug);
 }
 
 export async function getNews(): Promise<NewsItem[]> {

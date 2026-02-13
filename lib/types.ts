@@ -34,10 +34,29 @@ export interface Organization {
   logo: string;
   color: string;
   website?: string;
-  description?: string;   
-  established?: string;      
-  category?: string;         
-  image?: string;            
+  description?: string;
+  established?: string;
+  category?: string;
+  image?: string;
+
+  // NEW: detailed info for detail page
+  slug: string;
+  fullDescription?: string;
+  mission?: string;
+  vision?: string;
+  values?: string[];
+  address?: string;
+  phone?: string;
+  email?: string;
+  teamMembers?: OrgTeamMember[];
+}
+
+export interface OrgTeamMember {
+  id: number;
+  name: string;
+  designation: string;
+  image?: string;
+  email?: string;
 }
 
 export interface NewsItem {
@@ -84,8 +103,8 @@ export interface Message {
   staff_name: string;
   designation: string;
   image?: string;
-  date?: string;          // e.g. "January 2025"
-  tenure?: string;        // e.g. "2023 – Present"
+  date?: string; // e.g. "January 2025"
+  tenure?: string; // e.g. "2023 – Present"
 }
 
 export type NewsNoticeCategory = "News" | "Notice" | "Announcement";
@@ -107,7 +126,7 @@ export interface PhotoAlbum {
   description: string;
   date: string;
   coverImage: string;
-  thumbnailImages: string[];  // Preview images (4 shown on album card)
+  thumbnailImages: string[]; // Preview images (4 shown on album card)
   totalPhotos: number;
   slug: string;
 }
@@ -124,10 +143,10 @@ export interface Video {
   title: string;
   description: string;
   thumbnailUrl: string;
-  videoUrl: string;        // YouTube embed or video file URL
+  videoUrl: string; // YouTube embed or video file URL
   date: string;
-  duration?: string;       // e.g., "5:32"
-  category?: string;       // e.g., "Events", "Workshops", "Interviews"
+  duration?: string; // e.g., "5:32"
+  category?: string; // e.g., "Events", "Workshops", "Interviews"
 }
 
 export interface Staff {
@@ -139,5 +158,5 @@ export interface Staff {
   phone?: string;
   address?: string;
   bio?: string;
-  order: number;  // for custom ordering
+  order: number; // for custom ordering
 }

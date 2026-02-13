@@ -13,11 +13,12 @@ export interface DropdownItem {
 
 interface Props {
   label: string;
+  href: string;
   items: DropdownItem[];
   scrolled: boolean;
 }
 
-export function NavDropdown({ label, items, scrolled }: Props) {
+export function NavDropdown({ label, items, scrolled, href }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const timeoutRef = useRef<NodeJS.Timeout>();
 
@@ -42,7 +43,8 @@ export function NavDropdown({ label, items, scrolled }: Props) {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <button
+      <Link
+        href={href}
         className={`flex items-center gap-1 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:bg-white/10 ${
           scrolled
             ? "text-gray-700 hover:text-primary hover:bg-primary/5"
@@ -54,7 +56,7 @@ export function NavDropdown({ label, items, scrolled }: Props) {
           size={14}
           className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
         />
-      </button>
+      </Link>
 
       <AnimatePresence>
         {isOpen && (

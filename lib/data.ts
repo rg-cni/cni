@@ -1,26 +1,44 @@
 import type {
-  HeroSlide, Message, Mission, NewsNoticeItem,
-  Organization, NewsItem, Faq, Stat, TeamMember,
-  Notice,PhotoAlbum, Video,Photo,Staff} from "./types";
+  HeroSlide,
+  Message,
+  Mission,
+  NewsNoticeItem,
+  Organization,
+  NewsItem,
+  Faq,
+  Stat,
+  TeamMember,
+  Notice,
+  PhotoAlbum,
+  Video,
+  Photo,
+  Staff,
+} from "./types";
 
 export const heroSlides: HeroSlide[] = [
   {
     id: 1,
     title: "Empowering Industries Across Koshi Province",
-    subtitle: "Building a competitive, innovation-driven industrial ecosystem for sustainable growth",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80",
+    subtitle:
+      "Building a competitive, innovation-driven industrial ecosystem for sustainable growth",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80",
   },
   {
     id: 2,
     title: "Driving Economic Transformation",
-    subtitle: "Connecting businesses, fostering collaboration, and creating opportunities",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80",
+    subtitle:
+      "Connecting businesses, fostering collaboration, and creating opportunities",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80",
   },
   {
     id: 3,
     title: "Innovation & Sustainable Development",
-    subtitle: "Pioneering industrial excellence through technology and sustainable practices",
-    image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80",
+    subtitle:
+      "Pioneering industrial excellence through technology and sustainable practices",
+    image:
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80",
   },
 ];
 
@@ -32,7 +50,8 @@ export const messages: Message[] = [
       "As the President of CNI Koshi Province, I am honored to lead an organization dedicated to fostering industrial growth and economic prosperity in our region. Our commitment to innovation, sustainability, and collaboration continues to drive meaningful change across all sectors. Together with our members and partners, we are building a future where every industry thrives and contributes to the overall development of Koshi Province. I invite all stakeholders to join us in this transformative journey toward shared prosperity and lasting industrial excellence.",
     staff_name: "Ram Prasad Sharma",
     designation: "President, CNI Koshi Province",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80",
     date: "February 2025",
     tenure: "2023 – Present",
   },
@@ -43,7 +62,8 @@ export const messages: Message[] = [
       "At CNI Koshi Province, we firmly believe that inclusive growth is the cornerstone of a resilient economy. As Vice President, my focus has been on amplifying the voices of women entrepreneurs and emerging businesses that often remain underrepresented in policy corridors. The industrial landscape of Koshi Province holds immense untapped potential, and I am committed to ensuring that every member, regardless of sector or scale, has access to the networks, advocacy, and opportunities they deserve.",
     staff_name: "Sunita Rai",
     designation: "Vice President, CNI Koshi Province",
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80",
     date: "February 2025",
     tenure: "2023 – Present",
   },
@@ -54,7 +74,8 @@ export const messages: Message[] = [
       "Coordination and communication are at the heart of any thriving industrial association. As General Secretary, I work tirelessly to bridge the gap between our member industries and the government bodies that shape the policies affecting them. The past year has seen significant strides in our advocacy for infrastructure investment, streamlined export procedures, and digital governance reforms. We remain steadfast in our mission to make Koshi Province a hub for competitive and sustainable industrial activity.",
     staff_name: "Bikram Thapa",
     designation: "General Secretary, CNI Koshi Province",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80",
     date: "January 2025",
     tenure: "2023 – Present",
   },
@@ -65,7 +86,8 @@ export const messages: Message[] = [
       "Financial integrity and strategic resource allocation are not just principles — they are the foundation on which trust is built. As Treasurer, I am committed to ensuring that every rupee contributed by our member industries is channelled toward programs and initiatives that deliver measurable impact. Transparent reporting, prudent fiscal management, and investment in long-term capacity building are my guiding priorities as we continue to grow CNI Koshi Province into an even stronger force for regional development.",
     staff_name: "Anita Karki",
     designation: "Treasurer, CNI Koshi Province",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=600&q=80",
     date: "January 2025",
     tenure: "2023 – Present",
   },
@@ -147,7 +169,8 @@ export const news: NewsItem[] = [
     title: "CNI Koshi Province Hosts Regional Industrial Summit 2025",
     summary:
       "Over 500 industry leaders gathered for the annual summit focusing on sustainable industrial development and cross-border trade opportunities in Koshi Province.",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
     date: "February 25, 2025",
     category: "Events",
   },
@@ -156,7 +179,8 @@ export const news: NewsItem[] = [
     title: "New Industrial Corridor Proposed Along Eastern Highway",
     summary:
       "A transformative industrial corridor spanning 120km is being proposed to boost manufacturing capabilities and create thousands of employment opportunities.",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80",
     date: "February 18, 2025",
     category: "Development",
   },
@@ -165,7 +189,8 @@ export const news: NewsItem[] = [
     title: "Digital Transformation Workshop for SMEs Successfully Concluded",
     summary:
       "The three-day workshop equipped over 200 small and medium enterprises with essential digital tools and strategies for business growth.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
     date: "February 12, 2025",
     category: "Workshop",
   },
@@ -204,16 +229,13 @@ export const faqs: Faq[] = [
   },
 ];
 
-// Add to existing lib/data.ts
-
-import type { Staff } from "./types";
-
 export const staff: Staff[] = [
   {
     id: 1,
     name: "Ghanashyam Ojha",
     designation: "Director General",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
     email: "dg@cni.org.np",
     phone: "5111122",
     address: "Thapathali",
@@ -223,7 +245,8 @@ export const staff: Staff[] = [
     id: 2,
     name: "Megh Nath Neupane",
     designation: "Sr. Advisor",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
     email: "megh.neupane@cni.org.np",
     phone: "5111123",
     address: "Biratnagar",
@@ -233,7 +256,8 @@ export const staff: Staff[] = [
     id: 3,
     name: "Rajeev Majgaiyan",
     designation: "Sr. Director",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
     email: "Rajeev@cni.org.np",
     phone: "5111124",
     address: "Biratnagar",
@@ -243,7 +267,8 @@ export const staff: Staff[] = [
     id: 4,
     name: "Prayasha K.C.",
     designation: "Director",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
     email: "prayasha@cni.org.np",
     phone: "5111125",
     address: "Biratnagar",
@@ -253,7 +278,8 @@ export const staff: Staff[] = [
     id: 5,
     name: "Bishnu Prasad Adhikari",
     designation: "Director",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
     email: "bishnu.adhikari@cni.org.np",
     phone: "5111122",
     address: "Thapathali",
@@ -263,7 +289,8 @@ export const staff: Staff[] = [
     id: 6,
     name: "Niraj Pradhan",
     designation: "Manager",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
     email: "niraj@cni.org.np",
     phone: "5111126",
     address: "Biratnagar",
@@ -273,7 +300,8 @@ export const staff: Staff[] = [
     id: 7,
     name: "Madhav Bista",
     designation: "Senior Officer",
-    image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
     email: "madhav@cni.org.np",
     phone: "5111127",
     address: "Biratnagar",
@@ -283,7 +311,8 @@ export const staff: Staff[] = [
     id: 8,
     name: "Anjali Shrestha",
     designation: "Communications Officer",
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80",
     email: "anjali@cni.org.np",
     phone: "5111128",
     address: "Biratnagar",
@@ -303,42 +332,48 @@ export const teamMembers: TeamMember[] = [
     id: 1,
     name: "Ram Prasad Sharma",
     designation: "President",
-    image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
     bio: "Leading CNI Koshi Province with a vision to transform the industrial landscape of the region.",
   },
   {
     id: 2,
     name: "Sunita Rai",
     designation: "Vice President",
-    image: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80",
     bio: "Championing women entrepreneurship and sustainable business practices across the province.",
   },
   {
     id: 3,
     name: "Bikram Thapa",
     designation: "General Secretary",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
     bio: "Coordinating inter-industry collaborations and government liaisons for policy reforms.",
   },
   {
     id: 4,
     name: "Anita Karki",
     designation: "Treasurer",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
     bio: "Ensuring financial transparency and strategic allocation of resources for maximum impact.",
   },
   {
     id: 5,
     name: "Deepak Mishra",
     designation: "Executive Member",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
     bio: "Driving digital transformation initiatives across member industries.",
   },
   {
     id: 6,
     name: "Puja Shrestha",
     designation: "Executive Member",
-    image: "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=400&q=80",
+    image:
+      "https://images.unsplash.com/photo-1598550874175-4d0ef436c909?w=400&q=80",
     bio: "Specializing in export promotion and international trade facilitation for SMEs.",
   },
 ];
@@ -359,7 +394,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "CNI Koshi Province Hosts Regional Industrial Summit 2025",
     summary:
       "Over 500 industry leaders gathered for the annual summit focusing on sustainable industrial development and cross-border trade opportunities in Koshi Province.",
-    image: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
     date: "February 25, 2025",
     category: "News",
     slug: "regional-industrial-summit-2025",
@@ -369,7 +405,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "New Industrial Corridor Proposed Along Eastern Highway",
     summary:
       "A transformative industrial corridor spanning 120km is being proposed to boost manufacturing capabilities and create thousands of employment opportunities.",
-    image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80",
     date: "February 18, 2025",
     category: "News",
     slug: "new-industrial-corridor-eastern-highway",
@@ -379,7 +416,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "Digital Transformation Workshop for SMEs Successfully Concluded",
     summary:
       "The three-day workshop equipped over 200 small and medium enterprises with essential digital tools and strategies for business growth.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
     date: "February 12, 2025",
     category: "News",
     slug: "digital-transformation-workshop-smes",
@@ -391,7 +429,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "Annual General Meeting scheduled for March 15, 2025",
     summary:
       "All members are cordially invited to attend the Annual General Meeting. Agenda includes financial reports, committee elections, and strategic planning for 2025-26.",
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
     date: "February 28, 2025",
     category: "Notice",
     isNew: true,
@@ -402,7 +441,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "Call for nominations: Executive Committee Members 2025-2027",
     summary:
       "Nominations are now open for the upcoming Executive Committee elections. Interested members can submit their applications by March 10, 2025.",
-    image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80",
     date: "February 20, 2025",
     category: "Notice",
     isNew: true,
@@ -413,7 +453,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "Industrial Exhibition & Trade Fair — Registration Now Open",
     summary:
       "The annual Industrial Exhibition will be held from April 5-8, 2025. Early bird registration available until March 5th with special discount rates.",
-    image: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
     date: "February 15, 2025",
     category: "Notice",
     slug: "industrial-exhibition-trade-fair-2025",
@@ -425,7 +466,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "New Membership Benefits Package Launched",
     summary:
       "CNI Koshi Province is pleased to announce an enhanced membership benefits package including priority access to government tenders, free legal consultations, and subsidized training programs.",
-    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
     date: "February 10, 2025",
     category: "Announcement",
     isNew: true,
@@ -436,7 +478,8 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "Partnership Announcement: CNI & Nepal Rastra Bank",
     summary:
       "CNI Koshi Province has signed an MoU with Nepal Rastra Bank to facilitate easier access to credit facilities for member industries, especially SMEs and startups.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
     date: "February 5, 2025",
     category: "Announcement",
     slug: "partnership-nrb-credit-facility",
@@ -446,144 +489,435 @@ export const newsNotices: NewsNoticeItem[] = [
     title: "Office Relocation Notice: New CNI Koshi Headquarters",
     summary:
       "Our new office at Koshi Trade Center, Biratnagar will be operational from March 1, 2025. The facility features modern meeting halls, co-working spaces, and member lounges.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
     date: "January 28, 2025",
     category: "Announcement",
     slug: "office-relocation-new-headquarters",
   },
 ];
 
-// UPDATE sisterOrganizations with richer data for card display
 export const sisterOrganizations: Organization[] = [
   {
     id: 1,
-    name: "Federation of Nepalese Chambers of Commerce and Industry (FNCCI)",
+    name: "Federation of Nepalese Chambers of Commerce and Industry",
     logo: "🏭",
     color: "#1a3a5c",
-    website: "https://www.fncci.org",
+    slug: "fncci",
     description:
       "The apex body of the private sector in Nepal, representing over 200,000 businesses across all seven provinces.",
     established: "1965",
     category: "Chamber of Commerce",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80",
+    fullDescription:
+      "The Federation of Nepalese Chambers of Commerce and Industry (FNCCI) is the apex private sector organization of Nepal. Established in 1965, FNCCI represents the interests of the Nepalese private sector at national and international levels. With a membership base of over 200,000 businesses spanning manufacturing, trade, services, and other sectors, FNCCI plays a pivotal role in shaping Nepal's economic policies and fostering a conducive business environment.",
+    mission:
+      "To promote and protect the interests of trade, industry, commerce, and services, and to create an enabling environment for the private sector to thrive.",
+    vision:
+      "To be the leading voice of Nepal's private sector, driving sustainable economic growth and prosperity for all.",
+    values: [
+      "Integrity and Transparency",
+      "Advocacy and Representation",
+      "Innovation and Excellence",
+      "Collaboration and Partnership",
+    ],
+    address: "Teku, Kathmandu, Nepal",
+    phone: "+977-1-5262061",
+    email: "fncci@fncci.org",
+    website: "https://www.fncci.org",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Chandra Prasad Dhakal",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+        email: "president@fncci.org",
+      },
+      {
+        id: 2,
+        name: "Shekhar Golchha",
+        designation: "Senior Vice President",
+        image:
+          "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+        email: "svp@fncci.org",
+      },
+      {
+        id: 3,
+        name: "Anjan Shrestha",
+        designation: "Vice President",
+        image:
+          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+        email: "vp@fncci.org",
+      },
+    ],
   },
   {
     id: 2,
     name: "Nepal Chamber of Commerce",
     logo: "🏛️",
     color: "#2a5a8c",
-    website: "https://www.nepalchamber.org",
+    slug: "nepal-chamber-of-commerce",
     description:
       "Leading chamber promoting trade, commerce, and industry development through policy advocacy and business networking.",
     established: "1952",
     category: "Chamber of Commerce",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80",
+    fullDescription:
+      "Established in 1952, the Nepal Chamber of Commerce is one of Nepal's oldest and most respected business organizations. It serves as a vital link between the business community and the government, advocating for policies that promote trade, investment, and economic development. The Chamber provides a platform for networking, business matchmaking, and capacity building for its diverse membership base.",
+    mission:
+      "To promote the interests of commerce and industry in Nepal and facilitate sustainable business growth through advocacy, networking, and capacity development.",
+    vision:
+      "A vibrant and competitive Nepalese business community that contributes significantly to national economic development.",
+    values: [
+      "Business Excellence",
+      "Ethical Practices",
+      "Innovation and Growth",
+      "Stakeholder Engagement",
+    ],
+    address: "Kantipath, Kathmandu, Nepal",
+    phone: "+977-1-4230947",
+    email: "info@nepalchamber.org",
+    website: "https://www.nepalchamber.org",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Rajendra Malla",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+        email: "president@nepalchamber.org",
+      },
+      {
+        id: 2,
+        name: "Kamalesh Kumar Agrawal",
+        designation: "Vice President",
+        image:
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+        email: "vp@nepalchamber.org",
+      },
+    ],
   },
   {
     id: 3,
     name: "Nepal Bankers Association",
     logo: "🏦",
     color: "#c8a85c",
-    website: "https://www.nba.org.np",
+    slug: "nepal-bankers-association",
     description:
       "Association of commercial banks working to strengthen the banking sector and promote financial literacy nationwide.",
     established: "1974",
     category: "Financial Sector",
-    image: "https://images.unsplash.com/photo-1541354329998-14f9df1f587c?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1541354329998-14f9df1f587c?w=800&q=80",
+    fullDescription:
+      "The Nepal Bankers' Association (NBA) was established in 1974 as a professional organization representing commercial banks in Nepal. NBA plays a crucial role in policy advocacy, professional development, and promoting best practices in the banking sector. It works closely with Nepal Rastra Bank and the government to strengthen the financial system and expand access to banking services across the country.",
+    mission:
+      "To promote and protect the interests of member banks, enhance banking professionalism, and contribute to the development of a sound and stable financial system in Nepal.",
+    vision:
+      "A robust and inclusive banking sector that drives economic growth and financial inclusion in Nepal.",
+    values: [
+      "Financial Stability",
+      "Professional Excellence",
+      "Innovation in Banking",
+      "Customer-Centric Approach",
+    ],
+    address: "Bijuli Bazar, Kathmandu, Nepal",
+    phone: "+977-1-4226567",
+    email: "info@nba.org.np",
+    website: "https://www.nba.org.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Bhuvan Kumar Dahal",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
+        email: "president@nba.org.np",
+      },
+    ],
   },
   {
     id: 4,
-    name: "Hotel Association Nepal (HAN)",
+    name: "Hotel Association Nepal",
     logo: "🏨",
     color: "#1a3a5c",
-    website: "https://www.han.org.np",
+    slug: "hotel-association-nepal",
     description:
       "Representing Nepal's hospitality industry, promoting tourism infrastructure and service excellence standards.",
     established: "1968",
     category: "Tourism & Hospitality",
-    image: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&q=80",
+    fullDescription:
+      "Hotel Association Nepal (HAN) is the umbrella organization of the hotel industry in Nepal, established in 1968. HAN works to promote and develop Nepal's hospitality sector, maintain quality standards, and represent the industry's interests in policy discussions. It plays a vital role in positioning Nepal as a premier tourism destination.",
+    mission:
+      "To promote and develop the hospitality industry in Nepal through advocacy, quality standards, and capacity building.",
+    vision:
+      "World-class hospitality services that make Nepal a preferred tourism destination.",
+    values: [
+      "Service Excellence",
+      "Sustainable Tourism",
+      "Professional Standards",
+      "Industry Collaboration",
+    ],
+    address: "Nagpokhari, Kathmandu, Nepal",
+    phone: "+977-1-4437912",
+    email: "info@han.org.np",
+    website: "https://www.han.org.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Shreejana Rana",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80",
+        email: "president@han.org.np",
+      },
+    ],
   },
   {
     id: 5,
-    name: "Garment Association Nepal (GAN)",
+    name: "Garment Association Nepal",
     logo: "👔",
     color: "#2a5a8c",
-    website: "#",
+    slug: "garment-association-nepal",
     description:
       "Leading association of garment manufacturers and exporters, advocating for textile industry growth and export expansion.",
     established: "1984",
     category: "Manufacturing",
-    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800&q=80",
+    fullDescription:
+      "Garment Association Nepal (GAN) represents the interests of Nepal's garment manufacturing and export sector. Since its establishment in 1984, GAN has been instrumental in promoting Nepal's textile industry, facilitating market access, and supporting manufacturers in meeting international quality standards.",
+    mission:
+      "To promote and develop Nepal's garment industry through advocacy, capacity building, and market expansion.",
+    vision:
+      "Positioning Nepal as a competitive player in the global garment industry.",
+    values: [
+      "Quality Excellence",
+      "Export Competitiveness",
+      "Sustainable Manufacturing",
+      "Industry Unity",
+    ],
+    address: "Tripureshwor, Kathmandu, Nepal",
+    phone: "+977-1-4268063",
+    email: "info@gan.org.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Chandi Prasad Aryal",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+        email: "president@gan.org.np",
+      },
+    ],
   },
   {
     id: 6,
-    name: "Computer Association of Nepal (CAN)",
+    name: "Computer Association of Nepal",
     logo: "💻",
     color: "#c8a85c",
-    website: "https://www.can.org.np",
+    slug: "computer-association-nepal",
     description:
       "Nepal's premier ICT industry association driving digital transformation and technology innovation initiatives.",
     established: "1992",
     category: "Technology",
-    image: "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=800&q=80",
+    fullDescription:
+      "Computer Association of Nepal (CAN) is the leading ICT industry body in Nepal, established in 1992. CAN advocates for policies that promote digital transformation, supports IT entrepreneurs, and works to position Nepal as a technology hub in South Asia. It plays a key role in bridging the digital divide and promoting tech-driven innovation.",
+    mission:
+      "To promote the growth and development of Nepal's ICT sector through advocacy, capacity building, and international collaboration.",
+    vision:
+      "A digitally empowered Nepal with a globally competitive IT industry.",
+    values: [
+      "Innovation",
+      "Digital Inclusion",
+      "Industry Standards",
+      "Knowledge Sharing",
+    ],
+    address: "Kalimati, Kathmandu, Nepal",
+    phone: "+977-1-4278082",
+    email: "info@can.org.np",
+    website: "https://www.can.org.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Subash Poudel",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+        email: "president@can.org.np",
+      },
+    ],
   },
   {
     id: 7,
-    name: "Federation of Contractors Association of Nepal (FCAN)",
+    name: "Federation of Contractors Association of Nepal",
     logo: "🏗️",
     color: "#1a3a5c",
-    website: "#",
+    slug: "fcan",
     description:
       "Representing construction contractors nationwide, ensuring quality standards and timely project delivery.",
     established: "1978",
     category: "Construction",
-    image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    fullDescription:
+      "The Federation of Contractors' Associations of Nepal (FCAN) is the apex body representing construction contractors across Nepal. Established in 1978, FCAN advocates for the interests of contractors, promotes quality construction practices, and works with the government to improve infrastructure development policies.",
+    mission:
+      "To represent and protect the interests of construction contractors and promote quality infrastructure development in Nepal.",
+    vision:
+      "World-class infrastructure built by competent and ethical Nepalese contractors.",
+    values: [
+      "Quality Construction",
+      "Professional Ethics",
+      "Timely Delivery",
+      "Sustainable Practices",
+    ],
+    address: "Pulchowk, Lalitpur, Nepal",
+    phone: "+977-1-5520601",
+    email: "info@fcan.org.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Rabi Singh",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+        email: "president@fcan.org.np",
+      },
+    ],
   },
   {
     id: 8,
     name: "Nepal Tea & Coffee Development Board",
     logo: "🍵",
     color: "#2a5a8c",
-    website: "#",
+    slug: "nepal-tea-coffee-board",
     description:
       "Promoting Nepal's tea and coffee industry through quality enhancement, market linkages, and farmer support programs.",
     established: "1993",
     category: "Agriculture & Processing",
-    image: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=800&q=80",
+    fullDescription:
+      "The Nepal Tea and Coffee Development Board works to promote and develop Nepal's tea and coffee sectors. Through quality improvement programs, market development initiatives, and farmer support, the Board has been instrumental in establishing Nepal tea and coffee as premium products in international markets.",
+    mission:
+      "To develop Nepal's tea and coffee industry through quality enhancement, market expansion, and farmer empowerment.",
+    vision:
+      "Positioning Nepalese tea and coffee as premium products in global markets.",
+    values: [
+      "Quality Excellence",
+      "Farmer Welfare",
+      "Sustainable Agriculture",
+      "Market Innovation",
+    ],
+    address: "Babarmahal, Kathmandu, Nepal",
+    phone: "+977-1-4112057",
+    email: "info@teacoffee.gov.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Deepak Khadka",
+        designation: "Executive Director",
+        image:
+          "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
+        email: "ed@teacoffee.gov.np",
+      },
+    ],
   },
   {
     id: 9,
-    name: "Federation of Handicraft Associations of Nepal (FHAN)",
+    name: "Federation of Handicraft Associations of Nepal",
     logo: "🎨",
     color: "#c8a85c",
-    website: "#",
+    slug: "fhan",
     description:
       "Preserving Nepal's rich handicraft heritage while opening global markets for artisan communities.",
     established: "1986",
     category: "Handicrafts & Arts",
-    image: "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1452860606245-08befc0ff44b?w=800&q=80",
+    fullDescription:
+      "The Federation of Handicraft Associations of Nepal (FHAN) represents Nepal's vibrant handicraft sector. FHAN promotes traditional craftsmanship, supports artisan communities, and facilitates market access for Nepalese handicraft products in domestic and international markets.",
+    mission:
+      "To preserve and promote Nepalese handicraft traditions while ensuring sustainable livelihoods for artisan communities.",
+    vision:
+      "Global recognition of Nepalese handicrafts as symbols of quality, culture, and craftsmanship.",
+    values: [
+      "Cultural Preservation",
+      "Artisan Empowerment",
+      "Quality Craftsmanship",
+      "Market Development",
+    ],
+    address: "Kupondole, Lalitpur, Nepal",
+    phone: "+977-1-5527264",
+    email: "info@fhan.org.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Laxman Chaudhary",
+        designation: "President",
+        image:
+          "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+        email: "president@fhan.org.np",
+      },
+    ],
   },
   {
     id: 10,
     name: "Nepal Tourism Board",
     logo: "✈️",
     color: "#1a3a5c",
-    website: "https://www.welcomenepal.com",
+    slug: "nepal-tourism-board",
     description:
       "National tourism organization promoting Nepal as a premier tourist destination with sustainable tourism practices.",
     established: "1998",
     category: "Tourism & Hospitality",
-    image: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
+    image:
+      "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80",
+    fullDescription:
+      "Nepal Tourism Board (NTB) is the national tourism organization responsible for promoting Nepal as an attractive tourism destination. NTB works on destination marketing, tourism infrastructure development, and sustainable tourism practices to showcase Nepal's natural beauty, cultural heritage, and adventure opportunities to the world.",
+    mission:
+      "To develop and promote Nepal as a premier tourism destination through strategic marketing and sustainable practices.",
+    vision:
+      "Positioning Nepal as a top tourism destination that offers unique and memorable experiences.",
+    values: [
+      "Sustainable Tourism",
+      "Cultural Respect",
+      "Quality Experiences",
+      "Stakeholder Collaboration",
+    ],
+    address: "Tourist Service Centre, Bhrikutimandap, Kathmandu",
+    phone: "+977-1-4256909",
+    email: "info@ntb.gov.np",
+    website: "https://www.welcomenepal.com",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Mani Raj Lamichhane",
+        designation: "CEO",
+        image:
+          "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+        email: "ceo@ntb.gov.np",
+      },
+    ],
   },
 ];
-
 export const photoAlbums: PhotoAlbum[] = [
   {
     id: "1",
     title: "1st Budget Watch FY-82/83",
-    description: "Budget analysis and policy discussion event with industry leaders and government representatives.",
+    description:
+      "Budget analysis and policy discussion event with industry leaders and government representatives.",
     date: "February 15, 2083",
-    coverImage: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
+    coverImage:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800&q=80",
     thumbnailImages: [
       "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80",
       "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
@@ -596,9 +930,11 @@ export const photoAlbums: PhotoAlbum[] = [
   {
     id: "2",
     title: "21st Annual General Meeting",
-    description: "Members gathering for the 21st AGM, featuring committee elections, financial reports, and strategic planning sessions.",
+    description:
+      "Members gathering for the 21st AGM, featuring committee elections, financial reports, and strategic planning sessions.",
     date: "January 28, 2083",
-    coverImage: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80",
+    coverImage:
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=800&q=80",
     thumbnailImages: [
       "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
       "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
@@ -611,9 +947,11 @@ export const photoAlbums: PhotoAlbum[] = [
   {
     id: "3",
     title: "Industrial Exhibition & Trade Fair 2024",
-    description: "Showcasing innovations from member industries, networking opportunities, and product demonstrations.",
+    description:
+      "Showcasing innovations from member industries, networking opportunities, and product demonstrations.",
     date: "December 10, 2082",
-    coverImage: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80",
+    coverImage:
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=800&q=80",
     thumbnailImages: [
       "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&q=80",
       "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
@@ -626,9 +964,11 @@ export const photoAlbums: PhotoAlbum[] = [
   {
     id: "4",
     title: "Digital Transformation Workshop",
-    description: "Three-day intensive training on digital tools and strategies for SME growth.",
+    description:
+      "Three-day intensive training on digital tools and strategies for SME growth.",
     date: "November 20, 2082",
-    coverImage: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
+    coverImage:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80",
     thumbnailImages: [
       "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80",
       "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=80",
@@ -641,9 +981,11 @@ export const photoAlbums: PhotoAlbum[] = [
   {
     id: "5",
     title: "Youth Entrepreneurship Summit",
-    description: "Empowering young entrepreneurs through mentorship, funding opportunities, and networking.",
+    description:
+      "Empowering young entrepreneurs through mentorship, funding opportunities, and networking.",
     date: "October 5, 2082",
-    coverImage: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80",
+    coverImage:
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80",
     thumbnailImages: [
       "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=400&q=80",
       "https://images.unsplash.com/photo-1552664730-d307ca884978?w=400&q=80",
@@ -656,9 +998,11 @@ export const photoAlbums: PhotoAlbum[] = [
   {
     id: "6",
     title: "Infrastructure Development Roundtable",
-    description: "Discussion on industrial infrastructure needs with government stakeholders.",
+    description:
+      "Discussion on industrial infrastructure needs with government stakeholders.",
     date: "September 12, 2082",
-    coverImage: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
+    coverImage:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&q=80",
     thumbnailImages: [
       "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=400&q=80",
       "https://images.unsplash.com/photo-1511578314322-379afb476865?w=400&q=80",
@@ -674,8 +1018,10 @@ export const videos: Video[] = [
   {
     id: "1",
     title: "CNI Koshi Province 2024 Year in Review",
-    description: "Highlights of our achievements, events, and impact throughout 2024.",
-    thumbnailUrl: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    description:
+      "Highlights of our achievements, events, and impact throughout 2024.",
+    thumbnailUrl:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     date: "January 15, 2025",
     duration: "8:45",
@@ -684,8 +1030,10 @@ export const videos: Video[] = [
   {
     id: "2",
     title: "Industrial Summit 2025 Keynote",
-    description: "President's keynote address on sustainable industrial growth strategies.",
-    thumbnailUrl: "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+    description:
+      "President's keynote address on sustainable industrial growth strategies.",
+    thumbnailUrl:
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     date: "February 25, 2025",
     duration: "12:30",
@@ -694,8 +1042,10 @@ export const videos: Video[] = [
   {
     id: "3",
     title: "Member Success Story: Tech Innovation Hub",
-    description: "How one of our member companies transformed through digital adoption.",
-    thumbnailUrl: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+    description:
+      "How one of our member companies transformed through digital adoption.",
+    thumbnailUrl:
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     date: "February 18, 2025",
     duration: "6:20",
@@ -704,8 +1054,10 @@ export const videos: Video[] = [
   {
     id: "4",
     title: "Export Promotion Workshop Highlights",
-    description: "Key takeaways from our workshop on international market access.",
-    thumbnailUrl: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+    description:
+      "Key takeaways from our workshop on international market access.",
+    thumbnailUrl:
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     date: "February 10, 2025",
     duration: "5:15",
@@ -714,8 +1066,10 @@ export const videos: Video[] = [
   {
     id: "5",
     title: "Infrastructure Development Interview",
-    description: "Interview with the provincial minister on industrial corridor plans.",
-    thumbnailUrl: "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
+    description:
+      "Interview with the provincial minister on industrial corridor plans.",
+    thumbnailUrl:
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     date: "January 28, 2025",
     duration: "15:40",
@@ -725,7 +1079,8 @@ export const videos: Video[] = [
     id: "6",
     title: "New Membership Benefits Overview",
     description: "Tour of the new CNI facilities and member benefits package.",
-    thumbnailUrl: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+    thumbnailUrl:
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
     videoUrl: "https://www.youtube.com/embed/dQw4w9WgXcQ",
     date: "January 20, 2025",
     duration: "4:50",

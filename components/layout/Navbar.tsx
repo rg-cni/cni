@@ -12,6 +12,7 @@ const navStructure = [
   { label: "Home", href: "/" },
   {
     label: "About",
+    href: "/about",
     dropdown: [
       { label: "Mission & Values", href: "/about#mission" },
       { label: "Our Team", href: "/about/team" },
@@ -20,6 +21,7 @@ const navStructure = [
   // { label: "Messages", href: "/messages" },
   {
     label: "News & Notices",
+    href: "/news-notices",
     dropdown: [
       { label: "All", href: "/news-notices" },
       { label: "News", href: "/news-notices?filter=news" },
@@ -29,14 +31,16 @@ const navStructure = [
   },
   {
     label: "Organizations",
+    href: "/organizations",
     dropdown: sisterOrganizations.map((org) => ({
       label: org.name,
-      href: org.website ?? "#",
-      external: !!org.website,
+      href: `/organizations/${org.slug}`,
+      external: false,
     })),
   },
   {
     label: "Media",
+    href: "/media",
     dropdown: [
       { label: "Photo Gallery", href: "/media/photos" },
       { label: "Video Gallery", href: "/media/videos" },
@@ -101,6 +105,7 @@ export function Navbar() {
                 <NavDropdown
                   key={item.label}
                   label={item.label}
+                  href={item.href}
                   items={item.dropdown as DropdownItem[]}
                   scrolled={scrolled}
                 />
