@@ -7,7 +7,6 @@ export const metadata = {
   description:
     "Find answers to frequently asked questions about CNI Koshi Province, membership, and our programs.",
 };
-
 export default async function FaqPage() {
   const faqs = await getFaqs();
   return (
