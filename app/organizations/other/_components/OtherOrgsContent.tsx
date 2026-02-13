@@ -4,14 +4,14 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { Search, Inbox, Calendar, ArrowRight } from "lucide-react";
-import type { Organization } from "@/lib/types";
+import { Search, Inbox, Calendar, ArrowRight, Globe } from "lucide-react";
+import type { OtherOrganization } from "@/lib/types";
 
 interface Props {
-  organizations: Organization[];
+  organizations: OtherOrganization[];
 }
 
-export function OrganizationsContent({ organizations }: Props) {
+export function OtherOrgsContent({ organizations }: Props) {
   const [search, setSearch] = useState("");
 
   const filtered = organizations.filter((o) =>
@@ -35,7 +35,7 @@ export function OrganizationsContent({ organizations }: Props) {
             />
             <input
               type="text"
-              placeholder="Search organizations..."
+              placeholder="Search other organizations..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
@@ -46,7 +46,7 @@ export function OrganizationsContent({ organizations }: Props) {
         {/* Count */}
         <p className="text-sm text-text-muted mb-8">
           <span className="font-semibold text-primary">{filtered.length}</span>{" "}
-          {filtered.length === 1 ? "organization" : "organizations"} listed
+          other {filtered.length === 1 ? "organization" : "organizations"}
         </p>
 
         {/* Grid */}
@@ -112,10 +112,10 @@ export function OrganizationsContent({ organizations }: Props) {
                     </p>
                   )}
 
-                  {/* Footer - UPDATED BUTTON */}
-                  <div className="mt-auto pt-4 border-t border-gray-50">
+                  {/* Footer */}
+                  <div className="mt-auto pt-4 border-t border-gray-50 flex items-center justify-between gap-4">
                     <Link
-                      href={`/organizations/${org.slug}`}
+                      href={`/organizations/other/${org.slug}`}
                       className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary transition-colors hover:text-accent"
                     >
                       View Details
@@ -124,6 +124,17 @@ export function OrganizationsContent({ organizations }: Props) {
                         className="transition-transform group-hover/link:translate-x-1"
                       />
                     </Link>
+                    {org.website && (
+                      <Link
+                        href={org.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-text-muted hover:text-primary transition-colors"
+                        title="Visit website"
+                      >
+                        <Globe size={16} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </motion.article>
@@ -142,36 +153,6 @@ export function OrganizationsContent({ organizations }: Props) {
             <p className="text-sm mt-1">Try a different search term</p>
           </motion.div>
         )}
-
-        {/* CTA Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mt-20 rounded-2xl bg-gradient-to-r from-primary to-primary-dark p-10 text-white text-center relative overflow-hidden"
-        >
-          <div
-            className="absolute inset-0 opacity-[0.05]"
-            style={{
-              backgroundImage: `radial-gradient(circle, #fff 1px, transparent 1px)`,
-              backgroundSize: "28px 28px",
-            }}
-          />
-          <h3 className="font-display text-2xl font-bold mb-3 relative">
-            Is your organization not listed?
-          </h3>
-          <p className="text-white/70 mb-6 max-w-md mx-auto text-sm relative">
-            We welcome new partnerships and collaborations. Reach out to us to
-            explore how we can grow together.
-          </p>
-          <Link
-            href="#contact"
-            className="inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-primary-dark font-semibold rounded-xl hover:bg-accent-light transition-all hover:shadow-lg relative"
-          >
-            Get in Touch
-          </Link>
-        </motion.div>
       </div>
     </section>
   );

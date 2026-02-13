@@ -1,6 +1,12 @@
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/layout/PageHero";
-import { getOrganizations, getOrganizationBySlug } from "@/lib/api";
+import {
+  getOrganizations,
+  getOrganizationBySlug,
+  getOrganizationNews,
+  getOrganizationNotices,
+  getOrganizationFaqs,
+} from "@/lib/api";
 import { OrganizationDetailContent } from "./_components/OrganizationDetailContent";
 
 interface Props {
@@ -27,9 +33,15 @@ export default async function OrganizationDetailPage({ params }: Props) {
   const org = await getOrganizationBySlug(slug);
   if (!org) notFound();
 
+  const [news, notices, faqs] = await Promise.all([
+    getOrganizationNews(org.id),
+    getOrganizationNotices(org.id),
+    getOrganizationFaqs(org.id),
+  ]);
+
   return (
     <>
-      <PageHero
+      {/* <PageHero
         eyebrow="Sister Organization"
         title={org.name}
         description={org.category ?? "Partner Organization"}
@@ -37,8 +49,13 @@ export default async function OrganizationDetailPage({ params }: Props) {
           { label: "Organizations", href: "/organizations" },
           { label: org.name },
         ]}
+      /> */}
+      <OrganizationDetailContent
+        organization={org}
+        news={news.slice(0, 3)}
+        notices={notices.slice(0, 3)}
+        faqs={faqs.slice(0, 5)}
       />
-      <OrganizationDetailContent organization={org} />
     </>
   );
 }

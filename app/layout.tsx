@@ -33,6 +33,8 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        {/*  */}
+        {/* <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script> */}
       </body>
     </html>
   );

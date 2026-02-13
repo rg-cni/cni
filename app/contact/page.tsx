@@ -1,9 +1,5 @@
 const contact = () => {
-  return (
-    <div>
-      <h1>contact</h1>
-    </div>
-  );
+  return <div></div>;
 };
 
 export default contact;

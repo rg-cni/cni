@@ -1,24 +1,31 @@
 import { PageHero } from "@/components/layout/PageHero";
-import { OrganizationsContent } from "./_components/OrganizationsContent";
-import { getOrganizations } from "@/lib/api";
+import { OrganizationsLanding } from "./_components/OrganizationsLanding";
+import { getOrganizations, getOtherOrganizations } from "@/lib/api";
 
 export const metadata = {
-  title: "Sister Organizations | CNI Koshi Province",
+  title: "Organizations | CNI Koshi Province",
   description:
-    "Explore CNI Koshi Province's network of sister organizations and strategic partners.",
+    "Sister organizations and partner institutions working with CNI Koshi Province.",
 };
 
 export default async function OrganizationsPage() {
-  const organizations = await getOrganizations();
+  const [sisterOrgs, otherOrgs] = await Promise.all([
+    getOrganizations(),
+    getOtherOrganizations(),
+  ]);
+
   return (
     <>
       <PageHero
         eyebrow="Our Network"
-        title="Sister Organizations"
-        description="A strong coalition of industry bodies, chambers, and associations shaping the future of Koshi Province together."
+        title="Organizations"
+        description="Sister organizations and partner institutions supporting industrial development in Nepal"
         breadcrumbs={[{ label: "Organizations" }]}
       />
-      <OrganizationsContent organizations={organizations} />
+      <OrganizationsLanding
+        sisterOrgs={sisterOrgs.slice(0, 4)}
+        otherOrgs={otherOrgs.slice(0, 4)}
+      />
     </>
   );
 }

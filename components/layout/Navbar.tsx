@@ -5,20 +5,22 @@ import Link from "next/link";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { NavDropdown, type DropdownItem } from "./NavDropdown";
-import { sisterOrganizations } from "@/lib/data";
+import { sisterOrganizations, otherOrganizations } from "@/lib/data";
 
-// Navigation structure with dropdowns
+// Navigation structure with complex nested dropdowns
 const navStructure = [
   { label: "Home", href: "/" },
   {
     label: "About",
     href: "/about",
     dropdown: [
+      { label: "Our Story", href: "/about" },
       { label: "Mission & Values", href: "/about#mission" },
+      { label: "Our Journey", href: "/about#journey" },
       { label: "Our Team", href: "/about/team" },
+      { label: "Messages", href: "/messages" },
     ],
   },
-  // { label: "Messages", href: "/messages" },
   {
     label: "News & Notices",
     href: "/news-notices",
@@ -31,12 +33,25 @@ const navStructure = [
   },
   {
     label: "Organizations",
-    href: "/organizations",
-    dropdown: sisterOrganizations.map((org) => ({
-      label: org.name,
-      href: `/organizations/${org.slug}`,
-      external: false,
-    })),
+    href: "/organizations", // ← Click goes to landing page
+    dropdown: [
+      {
+        label: "Sister Organizations",
+        href: "/organizations/sister",
+        subItems: sisterOrganizations.map((org) => ({
+          label: org.name,
+          href: `/organizations/sister/${org.slug}`,
+        })),
+      },
+      {
+        label: "Other Organizations",
+        href: "/organizations/other",
+        subItems: otherOrganizations.map((org) => ({
+          label: org.name,
+          href: `/organizations/other/${org.slug}`,
+        })),
+      },
+    ],
   },
   {
     label: "Media",
@@ -105,7 +120,7 @@ export function Navbar() {
                 <NavDropdown
                   key={item.label}
                   label={item.label}
-                  href={item.href}
+                  href={item.href!}
                   items={item.dropdown as DropdownItem[]}
                   scrolled={scrolled}
                 />
@@ -123,7 +138,7 @@ export function Navbar() {
                 </Link>
               ),
             )}
-            <a
+            <Link
               href="#contact"
               className={`ml-3 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
                 scrolled
@@ -132,7 +147,7 @@ export function Navbar() {
               }`}
             >
               Contact Us
-            </a>
+            </Link>
           </div>
 
           {/* Mobile toggle */}
@@ -176,13 +191,13 @@ export function Navbar() {
                   )}
                 </div>
               ))}
-              <a
+              <Link
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
                 className="block mt-3 px-4 py-3 bg-primary text-white text-center font-semibold rounded-lg hover:bg-primary-dark transition-colors"
               >
                 Contact Us
-              </a>
+              </Link>
             </div>
           </motion.div>
         )}
@@ -191,7 +206,7 @@ export function Navbar() {
   );
 }
 
-/* Mobile dropdown accordion */
+/* Mobile dropdown accordion with nested support */
 function MobileDropdown({
   label,
   items,
@@ -225,8 +240,14 @@ function MobileDropdown({
           >
             <div className="pl-4 py-2 space-y-1">
               {items.map((item) =>
-                item.external ? (
-                  <a
+                item.subItems ? (
+                  <MobileNestedDropdown
+                    key={item.label}
+                    item={item}
+                    onClose={onClose}
+                  />
+                ) : item.external ? (
+                  <Link
                     key={item.label}
                     href={item.href}
                     target="_blank"
@@ -235,7 +256,7 @@ function MobileDropdown({
                     className="block px-4 py-2 text-sm text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ) : (
                   <Link
                     key={item.label}
@@ -247,6 +268,55 @@ function MobileDropdown({
                   </Link>
                 ),
               )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* Mobile nested dropdown */
+function MobileNestedDropdown({
+  item,
+  onClose,
+}: {
+  item: DropdownItem;
+  onClose: () => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <div>
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="w-full flex items-center justify-between px-4 py-2 text-sm text-gray-600 hover:text-primary hover:bg-primary/5 rounded-lg transition-colors"
+      >
+        {item.label}
+        <ChevronDown
+          size={14}
+          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+        />
+      </button>
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            className="overflow-hidden"
+          >
+            <div className="pl-4 py-1 space-y-1 max-h-60 overflow-y-auto">
+              {item.subItems!.map((subItem) => (
+                <Link
+                  key={subItem.label}
+                  href={subItem.href}
+                  onClick={onClose}
+                  className="block px-3 py-1.5 text-xs text-gray-600 hover:text-primary hover:bg-primary/5 rounded transition-colors"
+                >
+                  {subItem.label}
+                </Link>
+              ))}
             </div>
           </motion.div>
         )}

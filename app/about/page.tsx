@@ -1,7 +1,12 @@
 import { PageHero } from "@/components/layout/PageHero";
 import { MissionCard } from "@/components/ui/MissionCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { getMissions, getTeamMembers, getAboutStats } from "@/lib/api";
+import {
+  getMissions,
+  getTeamMembers,
+  getAboutStats,
+  getCNIJourney,
+} from "@/lib/api";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -14,10 +19,11 @@ export const metadata = {
 };
 
 export default async function AboutPage() {
-  const [missions, team, stats] = await Promise.all([
+  const [missions, team, stats, journey] = await Promise.all([
     getMissions(),
     getTeamMembers(),
     getAboutStats(),
+    getCNIJourney(),
   ]);
 
   return (
@@ -28,7 +34,12 @@ export default async function AboutPage() {
         description="The provincial chapter of the Confederation of Nepalese Industries, driving industrial growth and collaboration since 2010."
         breadcrumbs={[{ label: "About" }]}
       />
-      <AboutContent missions={missions} team={team} stats={stats} />
+      <AboutContent
+        missions={missions}
+        team={team}
+        stats={stats}
+        journey={journey}
+      />
     </>
   );
 }

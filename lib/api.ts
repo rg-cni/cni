@@ -14,6 +14,11 @@ import {
   videos,
   getAlbumPhotos,
   staff,
+  organizationNews,
+  organizationNotices,
+  organizationFaqs,
+  cniJourney,
+  otherOrganizations,
 } from "./data";
 import type {
   HeroSlide,
@@ -32,6 +37,11 @@ import type {
   Video,
   Photo,
   Staff,
+  OrgNews,
+  OrgNotice,
+  OrgFaq,
+  JourneyMilestone,
+  OtherOrganization,
 } from "./types";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
@@ -135,4 +145,75 @@ export async function getStaff(): Promise<Staff[]> {
   // const res = await fetch(`${API_BASE}/api/staff`, { next: { revalidate: 3600 } });
   // return res.json();
   return staff.sort((a, b) => a.order - b.order);
+}
+
+export async function getOrganizationNews(orgId: number): Promise<OrgNews[]> {
+  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/news`, {
+  //   next: { revalidate: 300 }
+  // });
+  // return res.json();
+  return organizationNews.filter((news) => news.organizationId === orgId);
+}
+
+export async function getOrgNewsById(
+  orgId: number,
+  newsId: string,
+): Promise<OrgNews | undefined> {
+  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/news/${newsId}`, {
+  //   next: { revalidate: 3600 }
+  // });
+  // return res.json();
+  return organizationNews.find(
+    (news) => news.organizationId === orgId && news.slug === newsId,
+  );
+}
+
+// ── Organization Notices ──
+export async function getOrganizationNotices(
+  orgId: number,
+): Promise<OrgNotice[]> {
+  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/notices`, {
+  //   next: { revalidate: 60 }
+  // });
+  // return res.json();
+  return organizationNotices.filter(
+    (notice) => notice.organizationId === orgId,
+  );
+}
+
+export async function getOrgNoticeById(
+  orgId: number,
+  noticeId: string,
+): Promise<OrgNotice | undefined> {
+  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/notices/${noticeId}`, {
+  //   next: { revalidate: 3600 }
+  // });
+  // return res.json();
+  return organizationNotices.find(
+    (notice) => notice.organizationId === orgId && notice.slug === noticeId,
+  );
+}
+
+// ── Organization FAQs ──
+export async function getOrganizationFaqs(orgId: number): Promise<OrgFaq[]> {
+  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/faqs`, {
+  //   next: { revalidate: 86400 }
+  // });
+  // return res.json();
+  return organizationFaqs.filter((faq) => faq.organizationId === orgId);
+}
+
+export async function getCNIJourney(): Promise<JourneyMilestone[]> {
+  return cniJourney;
+}
+
+// ── Other Organizations ──
+export async function getOtherOrganizations(): Promise<OtherOrganization[]> {
+  return otherOrganizations;
+}
+
+export async function getOtherOrganizationBySlug(
+  slug: string,
+): Promise<OtherOrganization | undefined> {
+  return otherOrganizations.find((org) => org.slug === slug);
 }

@@ -49,6 +49,7 @@ export interface Organization {
   phone?: string;
   email?: string;
   teamMembers?: OrgTeamMember[];
+  journey?: JourneyMilestone[];
 }
 
 export interface OrgTeamMember {
@@ -160,3 +161,41 @@ export interface Staff {
   bio?: string;
   order: number; // for custom ordering
 }
+
+export interface OrgNews {
+  id: string;
+  organizationId: number;
+  title: string;
+  summary: string;
+  content: string;
+  image?: string;
+  date: string;
+  slug: string;
+}
+
+export interface OrgNotice {
+  id: string;
+  organizationId: number;
+  title: string;
+  summary: string;
+  content: string;
+  date: string;
+  isNew?: boolean;
+  slug: string;
+}
+
+export interface OrgFaq {
+  id: number;
+  organizationId: number;
+  question: string;
+  answer: string;
+}
+
+export interface JourneyMilestone {
+  date: string;
+  title: string;
+  description: string;
+  images?: string[];
+}
+
+export type OtherOrganization = Organization;

@@ -13,6 +13,10 @@ import type {
   Video,
   Photo,
   Staff,
+  OrgNews,
+  OrgNotice,
+  OrgFaq,
+  JourneyMilestone,
 } from "./types";
 
 export const heroSlides: HeroSlide[] = [
@@ -907,6 +911,38 @@ export const sisterOrganizations: Organization[] = [
         email: "ceo@ntb.gov.np",
       },
     ],
+    journey: [
+      {
+        date: "1965",
+        title: "FNCCI Established",
+        description:
+          "Federation founded as the apex body of Nepal's private sector.",
+        images: [
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+          "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+        ],
+      },
+      {
+        date: "1985",
+        title: "Provincial Structure Formed",
+        description:
+          "Established provincial chapters across Nepal to strengthen regional representation.",
+        images: [
+          "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+          "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+        ],
+      },
+      {
+        date: "2000",
+        title: "International Recognition",
+        description:
+          "Became a key member of global business organizations and trade facilitation networks.",
+        images: [
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+          "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80",
+        ],
+      },
+    ],
   },
 ];
 export const photoAlbums: PhotoAlbum[] = [
@@ -1085,6 +1121,451 @@ export const videos: Video[] = [
     date: "January 20, 2025",
     duration: "4:50",
     category: "Announcements",
+  },
+];
+
+export const organizationNews: OrgNews[] = [
+  // FNCCI News
+  {
+    id: "1",
+    organizationId: 1,
+    title: "FNCCI Signs Historic Trade Agreement with Indian Chamber",
+    summary:
+      "Landmark MoU aims to boost bilateral trade and facilitate cross-border investment between Nepal and India.",
+    content:
+      "The Federation of Nepalese Chambers of Commerce and Industry (FNCCI) has signed a historic Memorandum of Understanding with the Federation of Indian Chambers of Commerce and Industry (FICCI), marking a significant milestone in Nepal-India trade relations...",
+    image:
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80",
+    date: "February 20, 2025",
+    slug: "fncci-signs-historic-trade-agreement",
+  },
+  {
+    id: "2",
+    organizationId: 1,
+    title: "FNCCI Hosts National Business Conference 2025",
+    summary:
+      "Over 1,000 business leaders gather to discuss economic recovery and investment opportunities.",
+    content:
+      "The annual National Business Conference organized by FNCCI brought together more than 1,000 industry leaders, policymakers, and entrepreneurs...",
+    image:
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+    date: "February 15, 2025",
+    slug: "fncci-national-business-conference",
+  },
+  {
+    id: "3",
+    organizationId: 1,
+    title: "FNCCI Launches Digital Business Portal for Members",
+    summary:
+      "New online platform provides business matching, market intelligence, and regulatory updates.",
+    content:
+      "FNCCI has launched a comprehensive digital business portal designed to enhance member services and facilitate business growth...",
+    image:
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80",
+    date: "February 10, 2025",
+    slug: "fncci-digital-business-portal",
+  },
+
+  // Nepal Chamber of Commerce News
+  {
+    id: "4",
+    organizationId: 2,
+    title: "Nepal Chamber Advocates for Tax Reform Package",
+    summary:
+      "Comprehensive proposal submitted to Ministry of Finance for SME-friendly taxation.",
+    content:
+      "The Nepal Chamber of Commerce has submitted a detailed tax reform proposal to the Ministry of Finance...",
+    image:
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+    date: "February 18, 2025",
+    slug: "nepal-chamber-tax-reform",
+  },
+  {
+    id: "5",
+    organizationId: 2,
+    title: "Trade Mission to Bangladesh Concludes Successfully",
+    summary:
+      "Nepali businesses secure export agreements worth $15 million during 5-day mission.",
+    content:
+      "The Nepal Chamber-led trade delegation to Bangladesh has concluded with significant success...",
+    image:
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+    date: "February 12, 2025",
+    slug: "trade-mission-bangladesh",
+  },
+
+  // Nepal Bankers Association News
+  {
+    id: "6",
+    organizationId: 3,
+    title: "NBA Announces New Digital Banking Standards",
+    summary:
+      "Industry-wide guidelines launched to enhance cybersecurity and customer protection.",
+    content:
+      "The Nepal Bankers Association has announced comprehensive digital banking standards...",
+    image:
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
+    date: "February 16, 2025",
+    slug: "nba-digital-banking-standards",
+  },
+];
+
+// ── Organization Notices ──
+export const organizationNotices: OrgNotice[] = [
+  // FNCCI Notices
+  {
+    id: "1",
+    organizationId: 1,
+    title: "FNCCI Annual General Assembly - March 25, 2025",
+    summary:
+      "All member chambers and associations are invited to participate in the Annual General Assembly.",
+    content:
+      "The Federation of Nepalese Chambers of Commerce and Industry cordially invites all member organizations to the Annual General Assembly scheduled for March 25, 2025...",
+    date: "February 22, 2025",
+    isNew: true,
+    slug: "fncci-annual-general-assembly",
+  },
+  {
+    id: "2",
+    organizationId: 1,
+    title: "Updated Membership Fee Structure - Effective April 1, 2025",
+    summary: "Revised membership fees approved by the Executive Committee.",
+    content:
+      "The FNCCI Executive Committee has approved a revised membership fee structure...",
+    date: "February 18, 2025",
+    isNew: true,
+    slug: "updated-membership-fee-structure",
+  },
+  {
+    id: "3",
+    organizationId: 1,
+    title: "Call for Nominations: FNCCI Excellence Awards 2025",
+    summary:
+      "Submit nominations for outstanding businesses and entrepreneurs by March 15.",
+    content:
+      "FNCCI invites nominations for the annual Excellence Awards recognizing outstanding contributions...",
+    date: "February 10, 2025",
+    isNew: false,
+    slug: "fncci-excellence-awards-nominations",
+  },
+
+  // Nepal Chamber Notices
+  {
+    id: "4",
+    organizationId: 2,
+    title: "Nepal Chamber Executive Committee Elections - April 10, 2025",
+    summary:
+      "Nominations open for Executive Committee positions for term 2025-2027.",
+    content:
+      "The Nepal Chamber of Commerce announces elections for the Executive Committee...",
+    date: "February 20, 2025",
+    isNew: true,
+    slug: "executive-committee-elections",
+  },
+];
+
+// ── Organization FAQs ──
+export const organizationFaqs: OrgFaq[] = [
+  // FNCCI FAQs
+  {
+    id: 1,
+    organizationId: 1,
+    question: "How can my business become a member of FNCCI?",
+    answer:
+      "Membership in FNCCI is available through your local chamber of commerce or district industry association. Contact your regional chamber to initiate the membership process. FNCCI operates through a federated structure with representation from all provinces.",
+  },
+  {
+    id: 2,
+    organizationId: 1,
+    question: "What services does FNCCI provide to members?",
+    answer:
+      "FNCCI offers policy advocacy, business matchmaking, trade mission facilitation, regulatory guidance, training programs, international networking opportunities, and representation in government consultations. Members also gain access to research reports, market intelligence, and preferential rates for FNCCI events.",
+  },
+  {
+    id: 3,
+    organizationId: 1,
+    question: "How does FNCCI advocate for business interests?",
+    answer:
+      "FNCCI regularly engages with government ministries, regulatory bodies, and international organizations to advocate for policies that support business growth. We submit policy recommendations, participate in legislative consultations, and organize dialogue platforms between the private sector and government.",
+  },
+  {
+    id: 4,
+    organizationId: 1,
+    question: "Can FNCCI help with export-related issues?",
+    answer:
+      "Yes, FNCCI's Trade Promotion Department provides comprehensive export support including market research, trade mission organization, dispute resolution, customs facilitation, and connections with foreign buyers. We also issue certificates of origin and other trade documents.",
+  },
+  {
+    id: 5,
+    organizationId: 1,
+    question: "Does FNCCI organize training programs?",
+    answer:
+      "FNCCI regularly conducts training workshops, seminars, and capacity building programs on topics such as business management, export procedures, quality standards, digital transformation, and regulatory compliance. Check our events calendar for upcoming programs.",
+  },
+
+  // Nepal Chamber FAQs
+  {
+    id: 6,
+    organizationId: 2,
+    question:
+      "What is the difference between Nepal Chamber of Commerce and FNCCI?",
+    answer:
+      "Nepal Chamber of Commerce is one of the founding members of FNCCI. While FNCCI is the apex federation representing the entire private sector, Nepal Chamber focuses specifically on trade and commerce activities in Kathmandu valley and provides direct business services to its members.",
+  },
+  {
+    id: 7,
+    organizationId: 2,
+    question: "How can I participate in Nepal Chamber's trade missions?",
+    answer:
+      "Nepal Chamber organizes regular trade missions to various countries. Members can express interest through the Chamber office, and participation is subject to relevance to the target market and availability of slots. Prior registration and payment of mission fees are required.",
+  },
+];
+
+// ── CNI Koshi Province Journey ──
+export const cniJourney: JourneyMilestone[] = [
+  {
+    date: "2010",
+    title: "CNI Koshi Province Founded",
+    description:
+      "The Confederation of Nepalese Industries - Koshi Province was officially established to represent and advocate for the industrial sector in the eastern region of Nepal.",
+    images: [
+      "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+      "https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80",
+    ],
+  },
+  {
+    date: "2012",
+    title: "First Regional Industrial Summit",
+    description:
+      "Successfully organized the inaugural Regional Industrial Summit, bringing together over 300 industry leaders and policymakers to discuss industrial development strategies.",
+    images: [
+      "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=80",
+      "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=600&q=80",
+    ],
+  },
+  {
+    date: "2015",
+    title: "Infrastructure Advocacy Success",
+    description:
+      "Our advocacy efforts led to significant government investment in industrial infrastructure, including the development of three new industrial parks in Koshi Province.",
+    images: [
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80",
+      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+    ],
+  },
+  {
+    date: "2018",
+    title: "Membership Milestone: 500+ Industries",
+    description:
+      "Reached a significant milestone with over 500 member industries representing diverse sectors from manufacturing to services across all 14 districts of Koshi Province.",
+    images: [
+      "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80",
+      "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=600&q=80",
+    ],
+  },
+  {
+    date: "2020",
+    title: "Digital Transformation Initiative",
+    description:
+      "Launched comprehensive digital services platform for members, including online business matchmaking, regulatory guidance, and virtual training programs during the pandemic.",
+    images: [
+      "https://images.unsplash.com/photo-1551434678-e076c223a692?w=600&q=80",
+      "https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&q=80",
+    ],
+  },
+  {
+    date: "2023",
+    title: "International Partnerships Expanded",
+    description:
+      "Established strategic partnerships with chambers of commerce in India, Bangladesh, and China, facilitating cross-border trade and investment opportunities for member industries.",
+    images: [
+      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+      "https://images.unsplash.com/photo-1541354329998-14f9df1f587c?w=600&q=80",
+    ],
+  },
+  {
+    date: "2025",
+    title: "Sustainability & Innovation Focus",
+    description:
+      "Launched green industry certification program and innovation hub to support member industries in adopting sustainable practices and emerging technologies.",
+    images: [
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&q=80",
+      "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=600&q=80",
+    ],
+  },
+];
+
+export const otherOrganizations: Organization[] = [
+  {
+    id: 101,
+    name: "Ministry of Industry, Commerce and Supplies",
+    logo: "🏛️",
+    color: "#1a3a5c",
+    slug: "moics",
+    description:
+      "Government ministry responsible for industrial policy, trade promotion, and business regulation in Nepal.",
+    established: "1951",
+    category: "Government Ministry",
+    image:
+      "https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?w=800&q=80",
+    fullDescription:
+      "The Ministry of Industry, Commerce and Supplies is the central government body responsible for formulating and implementing policies related to industrial development, trade promotion, and supply management in Nepal.",
+    mission:
+      "To promote industrial and commercial development through progressive policies and create an enabling environment for private sector growth.",
+    vision:
+      "A vibrant industrial and commercial sector driving Nepal's economic prosperity.",
+    values: [
+      "Policy Excellence",
+      "Trade Facilitation",
+      "Private Sector Partnership",
+      "Regulatory Efficiency",
+    ],
+    address: "Singha Durbar, Kathmandu, Nepal",
+    phone: "+977-1-4211579",
+    email: "info@moics.gov.np",
+    website: "https://www.moics.gov.np",
+    teamMembers: [
+      {
+        id: 1,
+        name: "Hon. Minister",
+        designation: "Minister",
+        image:
+          "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+        email: "minister@moics.gov.np",
+      },
+    ],
+    journey: [
+      {
+        date: "1951",
+        title: "Ministry Established",
+        description:
+          "Founded to oversee Nepal's industrial and commercial development.",
+        images: [
+          "https://images.unsplash.com/photo-1479142506502-19b3a3b7ff33?w=600&q=80",
+          "https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&q=80",
+        ],
+      },
+      {
+        date: "1992",
+        title: "Liberalization Era",
+        description:
+          "Spearheaded economic liberalization and private sector friendly reforms.",
+        images: [
+          "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80",
+          "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&q=80",
+        ],
+      },
+    ],
+  },
+  {
+    id: 102,
+    name: "World Trade Organization (WTO) Nepal",
+    logo: "🌐",
+    color: "#2a5a8c",
+    slug: "wto-nepal",
+    description:
+      "Nepal's interface with the global trading system, working to integrate Nepali businesses into international markets.",
+    established: "2004",
+    category: "International Organization",
+    image:
+      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&q=80",
+    fullDescription:
+      "Since joining the WTO in 2004, Nepal has been actively working to integrate its economy into the global trading system while protecting the interests of least developed countries.",
+    mission:
+      "To facilitate Nepal's integration into global trade through adherence to WTO principles and agreements.",
+    vision:
+      "A Nepal that benefits fully from participation in the rule-based multilateral trading system.",
+    values: [
+      "Fair Trade",
+      "Market Access",
+      "Capacity Building",
+      "International Cooperation",
+    ],
+    address: "Ministry of Commerce, Kathmandu, Nepal",
+    phone: "+977-1-4211234",
+    email: "wto@mocs.gov.np",
+    website: "https://www.wto.org",
+  },
+  {
+    id: 103,
+    name: "Nepal Rastra Bank",
+    logo: "🏦",
+    color: "#c8a85c",
+    slug: "nepal-rastra-bank",
+    description:
+      "Central bank of Nepal, regulating monetary policy, financial institutions, and foreign exchange management.",
+    established: "1956",
+    category: "Financial Institution",
+    image:
+      "https://images.unsplash.com/photo-1541354329998-14f9df1f587c?w=800&q=80",
+    fullDescription:
+      "Nepal Rastra Bank serves as the central bank of Nepal, responsible for monetary policy, financial sector regulation, and maintaining price stability.",
+    mission:
+      "To maintain price and financial stability and facilitate economic growth.",
+    vision:
+      "A credible central bank supporting sustainable and inclusive economic growth.",
+    values: [
+      "Price Stability",
+      "Financial Inclusion",
+      "Regulatory Excellence",
+      "Economic Development",
+    ],
+    address: "Baluwatar, Kathmandu, Nepal",
+    phone: "+977-1-4410158",
+    email: "info@nrb.org.np",
+    website: "https://www.nrb.org.np",
+  },
+  {
+    id: 104,
+    name: "Investment Board Nepal",
+    logo: "💼",
+    color: "#1a3a5c",
+    slug: "investment-board-nepal",
+    description:
+      "Government agency facilitating large-scale domestic and foreign investment in strategic sectors.",
+    established: "2011",
+    category: "Investment Promotion",
+    image:
+      "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80",
+    fullDescription:
+      "Investment Board Nepal is a high-powered government agency established to facilitate and promote large-scale investments in Nepal's infrastructure and priority sectors.",
+    mission:
+      "To attract, facilitate, and promote domestic and foreign investment in Nepal.",
+    vision:
+      "Positioning Nepal as an attractive investment destination in South Asia.",
+    values: [
+      "Investment Facilitation",
+      "Transparency",
+      "Efficiency",
+      "Sustainable Development",
+    ],
+    address: "ICC Complex, New Baneshwor, Kathmandu",
+    phone: "+977-1-4475277",
+    email: "info@ibn.gov.np",
+    website: "https://www.ibn.gov.np",
+  },
+  {
+    id: 105,
+    name: "Asian Development Bank (ADB) Nepal",
+    logo: "🌏",
+    color: "#2a5a8c",
+    slug: "adb-nepal",
+    description:
+      "Regional development bank supporting Nepal through loans, grants, and technical assistance for infrastructure and social development.",
+    established: "1966",
+    category: "Development Partner",
+    image:
+      "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80",
+    fullDescription:
+      "The Asian Development Bank has been a key development partner of Nepal since 1966, providing financial and technical support for infrastructure, energy, and social sector projects.",
+    mission:
+      "To support Nepal's development through strategic investments in infrastructure and capacity building.",
+    vision: "A prosperous, inclusive, resilient, and sustainable Nepal.",
+    values: ["Partnerships", "Innovation", "Sustainability", "Results Focus"],
+    address: "Sanepa, Lalitpur, Nepal",
+    phone: "+977-1-5435009",
+    email: "adbnepal@adb.org",
+    website: "https://www.adb.org/nepal",
   },
 ];
 

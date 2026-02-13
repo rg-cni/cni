@@ -15,6 +15,11 @@ export default async function NewsNoticesPage() {
 
   return (
     <>
+      {/* <span
+        className="inline-block mb-4 text-3xl text-primary iconify"
+        data-icon={"mdi:email"}
+      ></span>
+      hello */}
       <PageHero
         eyebrow="Stay Informed"
         title="News & Notices"

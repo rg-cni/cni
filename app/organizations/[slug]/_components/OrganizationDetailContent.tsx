@@ -13,23 +13,57 @@ import {
   Eye,
   Award,
   Calendar,
+  ArrowRight,
+  Building2,
 } from "lucide-react";
-import { OrgTeamMember } from "@/components/ui/OrgTeamMember";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import type { Organization } from "@/lib/types";
+import type { Organization, OrgNews, OrgNotice, OrgFaq } from "@/lib/types";
+import { Timeline } from "@/components/ui/Timeline";
 
 interface Props {
   organization: Organization;
+  news: OrgNews[];
+  notices: OrgNotice[];
+  faqs: OrgFaq[];
 }
 
-export function OrganizationDetailContent({ organization: org }: Props) {
+export function OrganizationDetailContent({
+  organization: org,
+  news,
+  notices,
+  faqs,
+}: Props) {
   return (
-    <main>
-      {/* ── Intro Section ── */}
-      <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-light-primary/50 to-transparent pointer-events-none" />
+    <main className="bg-white">
+      {/* ── Hero Section (Redesigned) ── */}
+      <section className="relative bg-primary-dark text-white overflow-hidden">
+        {/* Background pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div
+            style={{
+              backgroundImage: `radial-gradient(circle, #fff 1px, transparent 1px)`,
+              backgroundSize: "32px 32px",
+            }}
+            className="w-full h-full"
+          />
+        </div>
 
-        <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8 relative">
+        {/* Background image overlay */}
+        <div className="absolute inset-0">
+          <Image
+            src={
+              org.image ??
+              "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&q=80"
+            }
+            alt={org.name}
+            width={1920}
+            height={600}
+            className="w-full h-full object-cover opacity-10"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/95 to-primary-dark/80" />
+        </div>
+
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           {/* Back link */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
@@ -39,7 +73,7 @@ export function OrganizationDetailContent({ organization: org }: Props) {
           >
             <Link
               href="/organizations"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-text-muted hover:text-primary transition-colors group"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-white/70 hover:text-white transition-colors group"
             >
               <ArrowLeft
                 size={15}
@@ -49,248 +83,423 @@ export function OrganizationDetailContent({ organization: org }: Props) {
             </Link>
           </motion.div>
 
-          <div className="grid gap-16 lg:grid-cols-2 items-start">
-            {/* Image & Logo */}
+          <div className="grid lg:grid-cols-[1fr_300px] gap-12 items-center">
+            {/* Left: Content */}
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7 }}
-              className="relative"
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
             >
-              <div className="relative group">
-                <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-primary/10">
-                  <Image
-                    src={
-                      org.image ??
-                      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80"
-                    }
-                    alt={org.name}
-                    width={800}
-                    height={600}
-                    className="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary-dark/60 via-transparent to-transparent" />
-                </div>
-
-                {/* Logo badge */}
-                <div className="absolute -bottom-6 -right-6 w-24 h-24 rounded-2xl bg-white shadow-2xl border-4 border-light-primary flex items-center justify-center text-6xl">
-                  {org.logo}
-                </div>
-
-                {/* Decorative border */}
-                <div className="absolute -top-4 -left-4 w-full h-full rounded-2xl border-2 border-accent/20 -z-10" />
+              {/* Category badge */}
+              <div className="flex items-center gap-3 mb-4">
+                {org.category && (
+                  <span className="px-3 py-1.5 bg-white/10 backdrop-blur-sm border border-white/20 text-accent text-xs font-semibold rounded-lg">
+                    {org.category}
+                  </span>
+                )}
+                {org.established && (
+                  <span className="inline-flex items-center gap-2 text-sm text-white/60">
+                    <Calendar size={14} />
+                    Est. {org.established}
+                  </span>
+                )}
               </div>
 
-              {/* Contact card */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.5 }}
-                className="mt-10 bg-light-primary rounded-2xl p-6 space-y-4"
-              >
-                <h4 className="font-semibold text-primary text-sm uppercase tracking-wider">
-                  Contact Information
-                </h4>
-                {org.address && (
-                  <div className="flex items-start gap-3 text-sm text-gray-600">
-                    <MapPin
+              {/* Organization name */}
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                {org.name}
+              </h1>
+
+              {/* Description */}
+              <p className="text-lg text-white/80 leading-relaxed max-w-3xl mb-8">
+                {org.description}
+              </p>
+
+              {/* CTA buttons */}
+              <div className="flex flex-wrap gap-4">
+                {org.website && (
+                  <Link
+                    href={org.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-2 px-6 py-3.5 bg-accent text-primary-dark font-semibold rounded-xl hover:bg-accent-light transition-all hover:shadow-lg shadow-accent/20"
+                  >
+                    Visit Official Website
+                    <ExternalLink
                       size={16}
-                      className="flex-shrink-0 mt-0.5 text-primary"
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
-                    <span>{org.address}</span>
-                  </div>
+                  </Link>
                 )}
+                <Link
+                  href="#about"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 bg-white/10 backdrop-blur-sm border border-white/20 text-white font-semibold rounded-xl hover:bg-white/20 transition-all"
+                >
+                  Learn More
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            </motion.div>
+
+            {/* Right: Logo + Quick info */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.4, duration: 0.6 }}
+              className="flex flex-col items-center"
+            >
+              {/* Large logo */}
+              <div className="w-48 h-48 rounded-3xl bg-white shadow-2xl flex items-center justify-center text-8xl mb-6 border-4 border-accent/20">
+                {org.logo}
+              </div>
+
+              {/* Quick contact */}
+              <div className="w-full bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-6 space-y-3">
                 {org.phone && (
-                  <div className="flex items-center gap-3 text-sm text-gray-600">
-                    <Phone size={16} className="flex-shrink-0 text-primary" />
+                  <div className="flex items-center gap-3 text-sm text-white/80">
+                    <Phone size={14} />
                     <a
                       href={`tel:${org.phone}`}
-                      className="hover:text-primary transition-colors"
+                      className="hover:text-accent transition-colors"
                     >
                       {org.phone}
                     </a>
                   </div>
                 )}
                 {org.email && (
-                  <div className="flex items-center gap-3 text-sm text-gray-600">
-                    <Mail size={16} className="flex-shrink-0 text-primary" />
-                    <Link
+                  <div className="flex items-center gap-3 text-sm text-white/80">
+                    <Mail size={14} />
+                    <a
                       href={`mailto:${org.email}`}
-                      className="hover:text-primary transition-colors truncate"
+                      className="hover:text-accent transition-colors truncate"
                     >
                       {org.email}
-                    </Link>
+                    </a>
                   </div>
                 )}
-                {org.website && (
-                  <div className="pt-3 border-t border-gray-200">
-                    <Link
-                      href={org.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
-                    >
-                      Visit Official Website
-                      <ExternalLink
-                        size={14}
-                        className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </Link>
+                {org.address && (
+                  <div className="flex items-start gap-3 text-sm text-white/80">
+                    <MapPin size={14} className="mt-0.5 flex-shrink-0" />
+                    <span>{org.address}</span>
                   </div>
-                )}
-              </motion.div>
-            </motion.div>
-
-            {/* Text content */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
-              className="space-y-8"
-            >
-              {/* Category & Established */}
-              <div className="flex items-center gap-4 flex-wrap">
-                {org.category && (
-                  <span className="px-4 py-2 bg-primary/10 text-primary text-sm font-semibold rounded-xl border border-primary/20">
-                    {org.category}
-                  </span>
-                )}
-                {org.established && (
-                  <span className="inline-flex items-center gap-2 text-sm text-text-muted">
-                    <Calendar size={14} />
-                    Established {org.established}
-                  </span>
                 )}
               </div>
+            </motion.div>
+          </div>
+        </div>
+      </section>
 
-              {/* Name */}
-              <h1 className="font-display text-3xl font-bold text-primary sm:text-4xl leading-tight">
-                {org.name}
-              </h1>
-
-              {/* Short description */}
-              {org.description && (
-                <p className="text-lg text-gray-600 leading-relaxed border-l-4 border-accent/30 pl-6">
-                  {org.description}
-                </p>
-              )}
-
-              {/* Full description */}
+      {/* ── About Section ── */}
+      <section id="about" className="py-20 lg:py-28 bg-light-primary">
+        <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid lg:grid-cols-[2fr_1fr] gap-12"
+          >
+            {/* Text */}
+            <div>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-12 h-[2px] bg-accent" />
+                <span className="text-xs font-bold tracking-[0.2em] uppercase text-accent">
+                  About Us
+                </span>
+              </div>
+              <h2 className="font-display text-3xl font-bold text-primary sm:text-4xl mb-6">
+                Who We Are
+              </h2>
               {org.fullDescription && (
-                <p className="text-gray-600 leading-relaxed">
+                <p className="text-gray-600 leading-relaxed text-lg mb-8">
                   {org.fullDescription}
                 </p>
               )}
-            </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* ── Mission, Vision, Values ── */}
-      <section className="py-20 lg:py-28 bg-light-primary">
-        <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-          <SectionHeader
-            eyebrow="What We Stand For"
-            title="Mission, Vision & Values"
-            description={`Guiding principles that drive ${org.name}'s work.`}
-          />
+              {/* Mission & Vision cards */}
+              <div className="grid sm:grid-cols-2 gap-6">
+                {org.mission && (
+                  <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <Target size={24} className="text-primary" />
+                    </div>
+                    <h3 className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
+                      Our Mission
+                    </h3>
+                    <p className="text-sm text-text-muted leading-relaxed">
+                      {org.mission}
+                    </p>
+                  </div>
+                )}
+                {org.vision && (
+                  <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                      <Eye size={24} className="text-primary" />
+                    </div>
+                    <h3 className="font-bold text-primary mb-2 text-sm uppercase tracking-wider">
+                      Our Vision
+                    </h3>
+                    <p className="text-sm text-text-muted leading-relaxed">
+                      {org.vision}
+                    </p>
+                  </div>
+                )}
+              </div>
+            </div>
 
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {/* Mission */}
-            {org.mission && (
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="group relative px-8 py-10 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-accent-light transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-                <div className="mb-5 w-16 h-16 rounded-2xl bg-primary/5 group-hover:bg-primary flex items-center justify-center text-primary group-hover:text-white transition-all duration-500">
-                  <Target size={32} />
-                </div>
-                <h3 className="mb-3 text-sm font-bold tracking-[0.2em] text-primary uppercase">
-                  Mission
-                </h3>
-                <p className="text-sm leading-relaxed text-text-muted">
-                  {org.mission}
-                </p>
-              </motion.div>
-            )}
-
-            {/* Vision */}
-            {org.vision && (
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15, duration: 0.6 }}
-                className="group relative px-8 py-10 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-accent-light transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-                <div className="mb-5 w-16 h-16 rounded-2xl bg-primary/5 group-hover:bg-primary flex items-center justify-center text-primary group-hover:text-white transition-all duration-500">
-                  <Eye size={32} />
-                </div>
-                <h3 className="mb-3 text-sm font-bold tracking-[0.2em] text-primary uppercase">
-                  Vision
-                </h3>
-                <p className="text-sm leading-relaxed text-text-muted">
-                  {org.vision}
-                </p>
-              </motion.div>
-            )}
-
-            {/* Values */}
+            {/* Values sidebar */}
             {org.values && org.values.length > 0 && (
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3, duration: 0.6 }}
-                className="group relative px-8 py-10 bg-white rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-500 overflow-hidden md:col-span-2 lg:col-span-1"
-              >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-accent to-accent-light transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500" />
-                <div className="mb-5 w-16 h-16 rounded-2xl bg-primary/5 group-hover:bg-primary flex items-center justify-center text-primary group-hover:text-white transition-all duration-500">
-                  <Award size={32} />
+              <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm h-fit sticky top-28">
+                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-4">
+                  <Award size={24} className="text-accent" />
                 </div>
-                <h3 className="mb-4 text-sm font-bold tracking-[0.2em] text-primary uppercase">
+                <h3 className="font-bold text-primary mb-6 text-sm uppercase tracking-wider">
                   Core Values
                 </h3>
-                <ul className="space-y-2">
+                <ul className="space-y-3">
                   {org.values.map((value, i) => (
-                    <li
-                      key={i}
-                      className="flex items-center gap-2 text-sm text-text-muted"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent flex-shrink-0" />
-                      {value}
+                    <li key={i} className="flex items-start gap-3">
+                      <span className="w-2 h-2 rounded-full bg-accent mt-2 flex-shrink-0" />
+                      <span className="text-sm text-text-muted">{value}</span>
                     </li>
                   ))}
                 </ul>
-              </motion.div>
+              </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* ── Team Section ── */}
-      {org.teamMembers && org.teamMembers.length > 0 && (
-        <section className="py-20 lg:py-28 bg-white">
+      {/* ── News Section ── */}
+      {news.length > 0 && (
+        <section className="py-20 bg-white">
           <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-            <SectionHeader
-              eyebrow="Leadership"
-              title="Our Team"
-              description={`Meet the dedicated leaders of ${org.name}.`}
-            />
+            <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
+              <SectionHeader
+                eyebrow="Latest Updates"
+                title="News & Announcements"
+                description={`Recent developments from ${org.name}`}
+              />
+              <Link
+                href={`/organizations/${org.slug}/news`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
+              >
+                View All News
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
 
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {org.teamMembers.map((member, i) => (
-                <OrgTeamMember key={member.id} member={member} index={i} />
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {news.map((item, i) => (
+                <OrgNewsCardPreview
+                  key={item.id}
+                  news={item}
+                  orgSlug={org.slug}
+                  index={i}
+                />
               ))}
             </div>
           </div>
         </section>
       )}
+
+      {/* ── Notices Section ── */}
+      {notices.length > 0 && (
+        <section className="py-20 bg-light-primary">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
+              <SectionHeader
+                eyebrow="Important Information"
+                title="Official Notices"
+                description="Latest circulars and announcements"
+              />
+              <Link
+                href={`/organizations/${org.slug}/notices`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
+              >
+                View All Notices
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
+            <div className="max-w-4xl space-y-3">
+              {notices.map((notice, i) => (
+                <OrgNoticeCardPreview
+                  key={notice.id}
+                  notice={notice}
+                  orgSlug={org.slug}
+                  index={i}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ Section ── */}
+      {faqs.length > 0 && (
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
+              <SectionHeader
+                eyebrow="Have Questions?"
+                title="Frequently Asked Questions"
+                description="Common inquiries about our services and operations"
+              />
+              <Link
+                href={`/organizations/${org.slug}/faq`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
+              >
+                View All FAQs
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
+            <div className="max-w-4xl space-y-3">
+              {faqs.map((faq, i) => (
+                <OrgFaqPreview key={faq.id} faq={faq} index={i} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Our Journey Section ── */}
+      {org.journey && org.journey.length > 0 && (
+        <section className="py-20 lg:py-28 bg-white">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="Our Story"
+              title="Our Journey"
+              description={`Key milestones in ${org.name}'s growth and development`}
+            />
+            <Timeline data={org.journey} />
+          </div>
+        </section>
+      )}
     </main>
+  );
+}
+
+/* ── Preview Components ── */
+function OrgNewsCardPreview({
+  news,
+  orgSlug,
+  index,
+}: {
+  news: OrgNews;
+  orgSlug: string;
+  index: number;
+}) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.6 }}
+      className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+    >
+      {news.image && (
+        <div className="relative overflow-hidden h-48">
+          <Image
+            src={news.image}
+            alt={news.title}
+            width={600}
+            height={192}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        </div>
+      )}
+      <div className="p-6">
+        <p className="text-xs text-text-muted mb-2">{news.date}</p>
+        <h3 className="font-bold text-gray-800 group-hover:text-primary transition-colors mb-2 line-clamp-2">
+          {news.title}
+        </h3>
+        <p className="text-sm text-text-muted line-clamp-2 mb-4">
+          {news.summary}
+        </p>
+        <Link
+          href={`/organizations/${orgSlug}/news/${news.slug}`}
+          className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+        >
+          Read More
+          <ArrowRight
+            size={14}
+            className="transition-transform group-hover/link:translate-x-1"
+          />
+        </Link>
+      </div>
+    </motion.article>
+  );
+}
+
+function OrgNoticeCardPreview({
+  notice,
+  orgSlug,
+  index,
+}: {
+  notice: OrgNotice;
+  orgSlug: string;
+  index: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.08, duration: 0.5 }}
+    >
+      <Link
+        href={`/organizations/${orgSlug}/notices/${notice.slug}`}
+        className="group flex items-start gap-4 p-5 rounded-xl border border-gray-100 bg-white hover:bg-primary/5 hover:border-primary/20 transition-all"
+      >
+        <div className="mt-0.5 flex-shrink-0 w-10 h-10 rounded-xl bg-red-50 group-hover:bg-red-100 flex items-center justify-center transition-colors">
+          <Building2 size={18} className="text-red-500" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-start gap-2 flex-wrap">
+            <h3 className="font-semibold text-gray-800 group-hover:text-primary transition-colors leading-snug">
+              {notice.title}
+            </h3>
+            {notice.isNew && (
+              <span className="px-2 py-0.5 text-[10px] font-bold bg-accent/10 text-accent-dark rounded-full">
+                NEW
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-text-muted mt-1">{notice.date}</p>
+        </div>
+        <ArrowRight
+          size={18}
+          className="text-gray-300 group-hover:text-primary transition-all group-hover:translate-x-1"
+        />
+      </Link>
+    </motion.div>
+  );
+}
+
+function OrgFaqPreview({ faq, index }: { faq: OrgFaq; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.07, duration: 0.5 }}
+      className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-md transition-all"
+    >
+      <h4 className="font-semibold text-gray-800 mb-2">{faq.question}</h4>
+      <p className="text-sm text-text-muted leading-relaxed line-clamp-2">
+        {faq.answer}
+      </p>
+    </motion.div>
   );
 }

@@ -1,20 +1,28 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { MissionCard } from "@/components/ui/MissionCard";
+import Image from "next/image";
+import { Check, ArrowRight, CheckCircle2 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import type { Mission, TeamMember, AboutStat } from "@/lib/types";
+import { MissionCard } from "@/components/ui/MissionCard";
+import { TeamMemberCard } from "@/components/ui/TeamMemberCard";
+import type {
+  Mission,
+  TeamMember,
+  AboutStat,
+  JourneyMilestone,
+} from "@/lib/types";
+import { Timeline } from "@/components/ui/Timeline";
 
 interface Props {
   missions: Mission[];
   team: TeamMember[];
   stats: AboutStat[];
+  journey: JourneyMilestone[];
 }
 
-export function AboutContent({ missions, team, stats }: Props) {
+export function AboutContent({ missions, team, stats, journey }: Props) {
   const highlights = [
     "Representing 500+ industries across 14 districts",
     "Active policy advocacy at provincial and federal level",
@@ -151,7 +159,7 @@ export function AboutContent({ missions, team, stats }: Props) {
       </section>
 
       {/* ── Mission Section ── */}
-      <section className="py-20 lg:py-28 bg-light-primary">
+      <section id="mission" className="py-20 lg:py-28 bg-light-primary">
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader
             eyebrow="What We Stand For"
@@ -163,6 +171,18 @@ export function AboutContent({ missions, team, stats }: Props) {
               <MissionCard key={m.id} mission={m} index={i} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* NEW: Our Journey Section */}
+      <section id="journey" className="py-20 lg:py-28 bg-white">
+        <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+          <SectionHeader
+            eyebrow="Our Story"
+            title="Our Journey"
+            description="Key milestones in CNI Koshi Province's growth and development"
+          />
+          <Timeline data={journey} />
         </div>
       </section>
 
