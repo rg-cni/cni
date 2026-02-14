@@ -17,14 +17,22 @@ import {
   Building2,
 } from "lucide-react";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import type { OtherOrganization } from "@/lib/types";
+import type { Organization, OrgNews, OrgNotice, OrgFaq } from "@/lib/types";
 import { Timeline } from "@/components/ui/Timeline";
 
 interface Props {
-  organization: OtherOrganization;
+  organization: Organization;
+  news: OrgNews[];
+  notices: OrgNotice[];
+  faqs: OrgFaq[];
 }
 
-export function OtherOrgDetailContent({ organization: org }: Props) {
+export function OtherOrgDetailContent({
+  organization: org,
+  news,
+  notices,
+  faqs,
+}: Props) {
   return (
     <main className="bg-white">
       {/* ── Hero Section (Redesigned) ── */}
@@ -275,6 +283,223 @@ export function OtherOrgDetailContent({ organization: org }: Props) {
           </div>
         </section>
       )}
+
+      {/* ── News Section ── */}
+      {news.length > 0 && (
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
+              <SectionHeader
+                eyebrow="Latest Updates"
+                title="News & Announcements"
+                description={`Recent developments from ${org.name}`}
+              />
+              <Link
+                href={`/organizations/sister/${org.slug}/news`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
+              >
+                View All News
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+              {news.map((item, i) => (
+                <OrgNewsCardPreview
+                  key={item.id}
+                  news={item}
+                  orgSlug={org.slug}
+                  index={i}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── Notices Section ── */}
+      {notices.length > 0 && (
+        <section className="py-20 bg-light-primary">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
+              <SectionHeader
+                eyebrow="Important Information"
+                title="Official Notices"
+                description="Latest circulars and announcements"
+              />
+              <Link
+                href={`/organizations/sister/${org.slug}/notices`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
+              >
+                View All Notices
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
+            <div className="max-w-4xl space-y-3">
+              {notices.map((notice, i) => (
+                <OrgNoticeCardPreview
+                  key={notice.id}
+                  notice={notice}
+                  orgSlug={org.slug}
+                  index={i}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── FAQ Section ── */}
+      {faqs.length > 0 && (
+        <section className="py-20 bg-white">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <div className="flex items-end justify-between mb-12 flex-wrap gap-6">
+              <SectionHeader
+                eyebrow="Have Questions?"
+                title="Frequently Asked Questions"
+                description="Common inquiries about our services and operations"
+              />
+              <Link
+                href={`/organizations/sister/${org.slug}/faq`}
+                className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
+              >
+                View All FAQs
+                <ArrowRight
+                  size={16}
+                  className="transition-transform group-hover:translate-x-1"
+                />
+              </Link>
+            </div>
+
+            <div className="max-w-4xl space-y-3">
+              {faqs.map((faq, i) => (
+                <OrgFaqPreview key={faq.id} faq={faq} index={i} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
     </main>
+  );
+}
+
+/* ── Preview Components ── */
+function OrgNewsCardPreview({
+  news,
+  orgSlug,
+  index,
+}: {
+  news: OrgNews;
+  orgSlug: string;
+  index: number;
+}) {
+  return (
+    <motion.article
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.6 }}
+      className="group bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
+    >
+      {news.image && (
+        <div className="relative overflow-hidden h-48">
+          <Image
+            src={news.image}
+            alt={news.title}
+            width={600}
+            height={192}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        </div>
+      )}
+      <div className="p-6">
+        <p className="text-xs text-text-muted mb-2">{news.date}</p>
+        <h3 className="font-bold text-gray-800 group-hover:text-primary transition-colors mb-2 line-clamp-2">
+          {news.title}
+        </h3>
+        <p className="text-sm text-text-muted line-clamp-2 mb-4">
+          {news.summary}
+        </p>
+        <Link
+          href={`/organizations/${orgSlug}/news/${news.slug}`}
+          className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
+        >
+          Read More
+          <ArrowRight
+            size={14}
+            className="transition-transform group-hover/link:translate-x-1"
+          />
+        </Link>
+      </div>
+    </motion.article>
+  );
+}
+
+function OrgNoticeCardPreview({
+  notice,
+  orgSlug,
+  index,
+}: {
+  notice: OrgNotice;
+  orgSlug: string;
+  index: number;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: -20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.08, duration: 0.5 }}
+    >
+      <Link
+        href={`/organizations/${orgSlug}/notices/${notice.slug}`}
+        className="group flex items-start gap-4 p-5 rounded-xl border border-gray-100 bg-white hover:bg-primary/5 hover:border-primary/20 transition-all"
+      >
+        <div className="mt-0.5 flex-shrink-0 w-10 h-10 rounded-xl bg-red-50 group-hover:bg-red-100 flex items-center justify-center transition-colors">
+          <Building2 size={18} className="text-red-500" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-start gap-2 flex-wrap">
+            <h3 className="font-semibold text-gray-800 group-hover:text-primary transition-colors leading-snug">
+              {notice.title}
+            </h3>
+            {notice.isNew && (
+              <span className="px-2 py-0.5 text-[10px] font-bold bg-accent/10 text-accent-dark rounded-full">
+                NEW
+              </span>
+            )}
+          </div>
+          <p className="text-sm text-text-muted mt-1">{notice.date}</p>
+        </div>
+        <ArrowRight
+          size={18}
+          className="text-gray-300 group-hover:text-primary transition-all group-hover:translate-x-1"
+        />
+      </Link>
+    </motion.div>
+  );
+}
+
+function OrgFaqPreview({ faq, index }: { faq: OrgFaq; index: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.07, duration: 0.5 }}
+      className="bg-white rounded-xl border border-gray-100 p-6 hover:shadow-md transition-all"
+    >
+      <h4 className="font-semibold text-gray-800 mb-2">{faq.question}</h4>
+      <p className="text-sm text-text-muted leading-relaxed line-clamp-2">
+        {faq.answer}
+      </p>
+    </motion.div>
   );
 }

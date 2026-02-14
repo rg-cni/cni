@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: Props) {
   if (!org) return {};
   return {
     title: `News | ${org.name} | CNI Koshi Province`,
-    description: `Latest news and updates from ${org.name}`,
+    description: `Latest news from ${org.name}`,
   };
 }
 
@@ -32,11 +32,17 @@ export default async function OrgNewsPage({ params }: Props) {
         description="Latest developments and announcements"
         breadcrumbs={[
           { label: "Organizations", href: "/organizations" },
-          { label: org.name, href: `/organizations/${slug}` },
+          { label: "Sister Organizations", href: "/organizations/sister" },
+          { label: org.name, href: `/organizations/sister/${slug}` },
           { label: "News" },
         ]}
       />
-      <OrgNewsContent news={news} orgSlug={slug} orgName={org.name} />
+      <OrgNewsContent
+        news={news}
+        orgSlug={slug}
+        orgName={org.name}
+        basePath="sister"
+      />
     </>
   );
 }

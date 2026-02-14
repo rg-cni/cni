@@ -1319,6 +1319,29 @@ export const organizationFaqs: OrgFaq[] = [
     answer:
       "Nepal Chamber organizes regular trade missions to various countries. Members can express interest through the Chamber office, and participation is subject to relevance to the target market and availability of slots. Prior registration and payment of mission fees are required.",
   },
+  {
+    id: 8,
+    organizationId: 2,
+    question: "Does Nepal Chamber provide trade documentation services?",
+    answer:
+      "Yes, Nepal Chamber issues certificates of origin, commercial invoices, and other trade documents required for import/export. Members can visit our documentation desk during office hours.",
+  },
+
+  // Nepal Bankers Association (ADD)
+  {
+    id: 9,
+    organizationId: 3,
+    question: "How does NBA support banking innovation?",
+    answer:
+      "NBA encourages innovation through industry forums, pilot programs for new technologies, and policy advocacy for fintech-friendly regulations. We also organize workshops and training on emerging banking technologies.",
+  },
+  {
+    id: 10,
+    organizationId: 3,
+    question: "What dispute resolution services does NBA provide?",
+    answer:
+      "NBA facilitates dispute resolution between member banks and also between banks and customers through a dedicated grievance handling mechanism. We work to ensure fair practices across the banking sector.",
+  },
 ];
 
 // ── CNI Koshi Province Journey ──

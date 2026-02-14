@@ -41,7 +41,7 @@ export default async function SisterOrgDetailPage({ params }: Props) {
 
   return (
     <>
-      <PageHero
+      {/* <PageHero
         eyebrow="Sister Organization"
         title={org.name}
         description={org.category ?? "Partner Organization"}
@@ -50,7 +50,7 @@ export default async function SisterOrgDetailPage({ params }: Props) {
           { label: "Sister Organizations", href: "/organizations/sister" },
           { label: org.name },
         ]}
-      />
+      /> */}
       <SisterOrgDetailContent
         organization={org}
         news={news.slice(0, 3)}

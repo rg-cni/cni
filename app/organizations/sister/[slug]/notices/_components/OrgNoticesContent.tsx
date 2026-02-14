@@ -17,9 +17,15 @@ interface Props {
   notices: OrgNotice[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }
 
-export function OrgNoticesContent({ notices, orgSlug, orgName }: Props) {
+export function OrgNoticesContent({
+  notices,
+  orgSlug,
+  orgName,
+  basePath,
+}: Props) {
   const [search, setSearch] = useState("");
 
   const filtered = notices.filter((item) =>
@@ -68,7 +74,7 @@ export function OrgNoticesContent({ notices, orgSlug, orgName }: Props) {
                 transition={{ delay: i * 0.08, duration: 0.5 }}
               >
                 <Link
-                  href={`/organizations/${orgSlug}/notices/${notice.slug}`}
+                  href={`/organizations/${basePath}/${orgSlug}/notices/${notice.slug}`}
                   className="group flex items-start gap-4 p-5 rounded-xl border border-gray-100 bg-white hover:bg-primary/5 hover:border-primary/20 transition-all hover:shadow-md"
                 >
                   <div className="mt-0.5 flex-shrink-0">

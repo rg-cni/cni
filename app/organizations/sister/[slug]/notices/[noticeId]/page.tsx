@@ -44,8 +44,9 @@ export default async function OrgNoticeDetailPage({ params }: Props) {
         description={notice.date}
         breadcrumbs={[
           { label: "Organizations", href: "/organizations" },
-          { label: org.name, href: `/organizations/${slug}` },
-          { label: "Notices", href: `/organizations/${slug}/notices` },
+          { label: "Sister Organizations", href: "/organizations/sister" },
+          { label: org.name, href: `/organizations/sister/${slug}` },
+          { label: "Notices", href: `/organizations/sister/${slug}/notices` },
           { label: notice.title },
         ]}
       />
@@ -54,6 +55,7 @@ export default async function OrgNoticeDetailPage({ params }: Props) {
         recentNotices={recentNotices}
         orgSlug={slug}
         orgName={org.name}
+        basePath="sister"
       />
     </>
   );

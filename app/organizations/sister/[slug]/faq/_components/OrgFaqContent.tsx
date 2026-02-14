@@ -3,13 +3,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import {
-  Search,
-  MessageCircleQuestion,
-  Mail,
-  Phone,
-  ArrowRight,
-} from "lucide-react";
+import { Search, MessageCircleQuestion, ArrowRight } from "lucide-react";
 import { FaqItem } from "@/components/ui/FaqItem";
 import type { OrgFaq } from "@/lib/types";
 
@@ -17,9 +11,10 @@ interface Props {
   faqs: OrgFaq[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }
 
-export function OrgFaqContent({ faqs, orgSlug, orgName }: Props) {
+export function OrgFaqContent({ faqs, orgSlug, orgName, basePath }: Props) {
   const [openId, setOpenId] = useState<number | null>(faqs[0]?.id ?? null);
   const [search, setSearch] = useState("");
 
@@ -120,7 +115,7 @@ export function OrgFaqContent({ faqs, orgSlug, orgName }: Props) {
                 for more information.
               </p>
               <Link
-                href={`/organizations/${orgSlug}#contact`}
+                href={`/organizations/${basePath}/${orgSlug}`}
                 className="group inline-flex items-center gap-2 w-full justify-center px-6 py-3.5 bg-accent text-primary-dark font-semibold rounded-xl transition-all hover:bg-accent-light hover:shadow-lg"
               >
                 Contact {orgName}
@@ -142,19 +137,19 @@ export function OrgFaqContent({ faqs, orgSlug, orgName }: Props) {
                 Quick Links
               </h4>
               <Link
-                href={`/organizations/${orgSlug}/news`}
+                href={`/organizations/${basePath}/${orgSlug}/news`}
                 className="block text-sm text-text-muted hover:text-primary transition-colors"
               >
                 → Latest News
               </Link>
               <Link
-                href={`/organizations/${orgSlug}/notices`}
+                href={`/organizations/${basePath}/${orgSlug}/notices`}
                 className="block text-sm text-text-muted hover:text-primary transition-colors"
               >
                 → Official Notices
               </Link>
               <Link
-                href={`/organizations/${orgSlug}`}
+                href={`/organizations/${basePath}/${orgSlug}`}
                 className="block text-sm text-text-muted hover:text-primary transition-colors"
               >
                 → About {orgName}

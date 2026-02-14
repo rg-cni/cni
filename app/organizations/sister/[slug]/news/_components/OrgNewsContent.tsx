@@ -11,9 +11,10 @@ interface Props {
   news: OrgNews[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }
 
-export function OrgNewsContent({ news, orgSlug, orgName }: Props) {
+export function OrgNewsContent({ news, orgSlug, orgName, basePath }: Props) {
   const [search, setSearch] = useState("");
 
   const filtered = news.filter(
@@ -73,7 +74,6 @@ export function OrgNewsContent({ news, orgSlug, orgName }: Props) {
                       height={224}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   </div>
                 )}
 
@@ -92,7 +92,7 @@ export function OrgNewsContent({ news, orgSlug, orgName }: Props) {
                   </p>
 
                   <Link
-                    href={`/organizations/${orgSlug}/news/${item.slug}`}
+                    href={`/organizations/${basePath}/${orgSlug}/news/${item.slug}`}
                     className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
                   >
                     Read Full Article

@@ -270,6 +270,20 @@ export function SisterOrgDetailContent({
         </div>
       </section>
 
+      {/* ── Our Journey Section ── */}
+      {org.journey && org.journey.length > 0 && (
+        <section className="py-20 lg:py-28 bg-white">
+          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
+            <SectionHeader
+              eyebrow="Our Story"
+              title="Our Journey"
+              description={`Key milestones in ${org.name}'s growth and development`}
+            />
+            <Timeline data={org.journey} />
+          </div>
+        </section>
+      )}
+
       {/* ── News Section ── */}
       {news.length > 0 && (
         <section className="py-20 bg-white">
@@ -372,23 +386,11 @@ export function SisterOrgDetailContent({
           </div>
         </section>
       )}
-
-      {/* ── Our Journey Section ── */}
-      {org.journey && org.journey.length > 0 && (
-        <section className="py-20 lg:py-28 bg-white">
-          <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
-            <SectionHeader
-              eyebrow="Our Story"
-              title="Our Journey"
-              description={`Key milestones in ${org.name}'s growth and development`}
-            />
-            <Timeline data={org.journey} />
-          </div>
-        </section>
-      )}
     </main>
   );
 }
+
+// UPDATE these functions at the bottom of SisterOrgDetailContent.tsx
 
 /* ── Preview Components ── */
 function OrgNewsCardPreview({
@@ -428,7 +430,7 @@ function OrgNewsCardPreview({
           {news.summary}
         </p>
         <Link
-          href={`/organizations/${orgSlug}/news/${news.slug}`}
+          href={`/organizations/sister/${orgSlug}/news/${news.slug}`}
           className="group/link inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-accent transition-colors"
         >
           Read More
@@ -459,7 +461,7 @@ function OrgNoticeCardPreview({
       transition={{ delay: index * 0.08, duration: 0.5 }}
     >
       <Link
-        href={`/organizations/${orgSlug}/notices/${notice.slug}`}
+        href={`/organizations/sister/${orgSlug}/notices/${notice.slug}`}
         className="group flex items-start gap-4 p-5 rounded-xl border border-gray-100 bg-white hover:bg-primary/5 hover:border-primary/20 transition-all"
       >
         <div className="mt-0.5 flex-shrink-0 w-10 h-10 rounded-xl bg-red-50 group-hover:bg-red-100 flex items-center justify-center transition-colors">

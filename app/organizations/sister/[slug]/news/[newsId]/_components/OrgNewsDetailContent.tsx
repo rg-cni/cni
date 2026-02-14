@@ -11,6 +11,7 @@ interface Props {
   recentNews: OrgNews[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }
 
 export function OrgNewsDetailContent({
@@ -18,6 +19,7 @@ export function OrgNewsDetailContent({
   recentNews,
   orgSlug,
   orgName,
+  basePath,
 }: Props) {
   return (
     <section className="py-20 bg-white relative overflow-hidden">
@@ -32,7 +34,7 @@ export function OrgNewsDetailContent({
           className="mb-10"
         >
           <Link
-            href={`/organizations/${orgSlug}/news`}
+            href={`/organizations/${basePath}/${orgSlug}/news`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-text-muted hover:text-primary transition-colors group"
           >
             <ArrowLeft
@@ -114,7 +116,6 @@ export function OrgNewsDetailContent({
             >
               <p className="text-gray-600 leading-relaxed">{news.content}</p>
 
-              {/* Add more content sections as needed */}
               <p className="text-gray-600 leading-relaxed mt-6">
                 This article provides comprehensive coverage of the developments
                 at {orgName}. For more detailed information or media inquiries,
@@ -131,7 +132,7 @@ export function OrgNewsDetailContent({
               className="mt-12 pt-8 border-t border-gray-100"
             >
               <Link
-                href={`/organizations/${orgSlug}/news`}
+                href={`/organizations/${basePath}/${orgSlug}/news`}
                 className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-primary bg-primary/5 rounded-xl transition-all hover:bg-primary hover:text-white"
               >
                 <ArrowLeft
@@ -148,6 +149,7 @@ export function OrgNewsDetailContent({
             news={recentNews}
             orgSlug={orgSlug}
             orgName={orgName}
+            basePath={basePath}
           />
         </div>
       </div>
@@ -160,10 +162,12 @@ function RecentNewsSidebar({
   news,
   orgSlug,
   orgName,
+  basePath,
 }: {
   news: OrgNews[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }) {
   return (
     <motion.aside
@@ -185,7 +189,7 @@ function RecentNewsSidebar({
               transition={{ delay: i * 0.1, duration: 0.4 }}
             >
               <Link
-                href={`/organizations/${orgSlug}/news/${item.slug}`}
+                href={`/organizations/${basePath}/${orgSlug}/news/${item.slug}`}
                 className="group flex gap-3 pb-4 border-b border-gray-200 last:border-0 last:pb-0 hover:opacity-80 transition-opacity"
               >
                 {item.image && (
@@ -214,7 +218,7 @@ function RecentNewsSidebar({
         </div>
 
         <Link
-          href={`/organizations/${orgSlug}/news`}
+          href={`/organizations/${basePath}/${orgSlug}/news`}
           className="group inline-flex items-center gap-2 mt-6 text-sm font-semibold text-primary hover:text-accent transition-colors"
         >
           View All {orgName} News

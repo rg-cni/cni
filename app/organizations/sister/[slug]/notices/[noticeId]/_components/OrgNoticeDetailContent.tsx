@@ -17,6 +17,7 @@ interface Props {
   recentNotices: OrgNotice[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }
 
 export function OrgNoticeDetailContent({
@@ -24,6 +25,7 @@ export function OrgNoticeDetailContent({
   recentNotices,
   orgSlug,
   orgName,
+  basePath,
 }: Props) {
   return (
     <section className="py-20 bg-white relative overflow-hidden">
@@ -38,7 +40,7 @@ export function OrgNoticeDetailContent({
           className="mb-10"
         >
           <Link
-            href={`/organizations/${orgSlug}/notices`}
+            href={`/organizations/${basePath}/${orgSlug}/notices`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-text-muted hover:text-primary transition-colors group"
           >
             <ArrowLeft
@@ -131,7 +133,7 @@ export function OrgNoticeDetailContent({
                 Download Notice (PDF)
               </button>
               <Link
-                href={`/organizations/${orgSlug}/notices`}
+                href={`/organizations/${basePath}/${orgSlug}/notices`}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 font-semibold rounded-xl hover:bg-gray-200 transition-all"
               >
                 <ArrowLeft size={16} />
@@ -145,6 +147,7 @@ export function OrgNoticeDetailContent({
             notices={recentNotices}
             orgSlug={orgSlug}
             orgName={orgName}
+            basePath={basePath}
           />
         </div>
       </div>
@@ -157,10 +160,12 @@ function RecentNoticesSidebar({
   notices,
   orgSlug,
   orgName,
+  basePath,
 }: {
   notices: OrgNotice[];
   orgSlug: string;
   orgName: string;
+  basePath: "sister" | "other";
 }) {
   return (
     <motion.aside
@@ -182,7 +187,7 @@ function RecentNoticesSidebar({
               transition={{ delay: i * 0.1, duration: 0.4 }}
             >
               <Link
-                href={`/organizations/${orgSlug}/notices/${item.slug}`}
+                href={`/organizations/${basePath}/${orgSlug}/notices/${item.slug}`}
                 className="group flex gap-3 pb-4 border-b border-gray-200 last:border-0 last:pb-0 hover:opacity-80 transition-opacity"
               >
                 <div className="flex-1 min-w-0">
@@ -200,7 +205,7 @@ function RecentNoticesSidebar({
         </div>
 
         <Link
-          href={`/organizations/${orgSlug}/notices`}
+          href={`/organizations/${basePath}/${orgSlug}/notices`}
           className="group inline-flex items-center gap-2 mt-6 text-sm font-semibold text-primary hover:text-accent transition-colors"
         >
           View All Notices

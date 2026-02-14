@@ -32,11 +32,17 @@ export default async function OrgFaqPage({ params }: Props) {
         description="Common questions about our services and operations"
         breadcrumbs={[
           { label: "Organizations", href: "/organizations" },
-          { label: org.name, href: `/organizations/${slug}` },
+          { label: "Sister Organizations", href: "/organizations/sister" },
+          { label: org.name, href: `/organizations/sister/${slug}` },
           { label: "FAQ" },
         ]}
       />
-      <OrgFaqContent faqs={faqs} orgSlug={slug} orgName={org.name} />
+      <OrgFaqContent
+        faqs={faqs}
+        orgSlug={slug}
+        orgName={org.name}
+        basePath="sister"
+      />
     </>
   );
 }
