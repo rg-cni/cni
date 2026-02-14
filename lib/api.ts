@@ -1,25 +1,30 @@
+// Import from organized data structure
+import { heroSlides } from "./data/cni/hero";
+import { messages } from "./data/cni/messages";
+import { missions } from "./data/cni/missions";
+import { teamMembers, staff } from "./data/cni/team";
+import { stats, aboutStats } from "./data/cni/stats";
+import { faqs } from "./data/cni/faqs";
+import { cniJourney } from "./data/cni/journey";
+
+import { news, notices, newsNotices } from "./data/news-notices";
+
+import { photoAlbums, getAlbumPhotos, videos } from "./data/media";
+
 import {
-  heroSlides,
-  messages,
-  missions,
-  notices,
-  newsNotices,
   sisterOrganizations,
-  news,
-  faqs,
-  stats,
-  teamMembers,
-  aboutStats,
-  photoAlbums,
-  videos,
-  getAlbumPhotos,
-  staff,
-  organizationNews,
-  organizationNotices,
-  organizationFaqs,
-  cniJourney,
+  sisterOrgNews,
+  sisterOrgNotices,
+  sisterOrgFaqs,
+} from "./data/organizations/sister";
+
+import {
   otherOrganizations,
-} from "./data";
+  otherOrgNews,
+  otherOrgNotices,
+  otherOrgFaqs,
+} from "./data/organizations/other";
+
 import type {
   HeroSlide,
   Message,
@@ -44,8 +49,7 @@ import type {
   OtherOrganization,
 } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
-
+// ── CNI Data ──
 export async function getHeroSlides(): Promise<HeroSlide[]> {
   return heroSlides;
 }
@@ -66,20 +70,6 @@ export async function getNotices(): Promise<Notice[]> {
   return notices;
 }
 
-export async function getOrganizations(): Promise<Organization[]> {
-  return sisterOrganizations;
-}
-
-export async function getOrganizationBySlug(
-  slug: string,
-): Promise<Organization | undefined> {
-  return sisterOrganizations.find((org) => org.slug === slug);
-}
-
-export async function getNews(): Promise<NewsItem[]> {
-  return news;
-}
-
 export async function getFaqs(): Promise<Faq[]> {
   return faqs;
 }
@@ -87,6 +77,7 @@ export async function getFaqs(): Promise<Faq[]> {
 export async function getStats(): Promise<Stat[]> {
   return stats;
 }
+
 export async function getTeamMembers(): Promise<TeamMember[]> {
   return teamMembers;
 }
@@ -94,12 +85,27 @@ export async function getTeamMembers(): Promise<TeamMember[]> {
 export async function getAboutStats(): Promise<AboutStat[]> {
   return aboutStats;
 }
+
+export async function getStaff(): Promise<Staff[]> {
+  return staff.sort((a, b) => a.order - b.order);
+}
+
+export async function getCNIJourney(): Promise<JourneyMilestone[]> {
+  return cniJourney;
+}
+
+// ── News & Notices ──
+export async function getNews(): Promise<NewsItem[]> {
+  return news;
+}
+
 export async function getNewsNotices(
   category?: NewsNoticeCategory | "All",
 ): Promise<NewsNoticeItem[]> {
   if (!category || category === "All") return newsNotices;
   return newsNotices.filter((item) => item.category === category);
 }
+
 export async function getNewsNoticeById(
   idOrSlug: string,
 ): Promise<NewsNoticeItem | undefined> {
@@ -107,20 +113,9 @@ export async function getNewsNoticeById(
     (item) => item.id === idOrSlug || item.slug === idOrSlug,
   );
 }
-export async function getOrganizationById(
-  id: number,
-): Promise<Organization | undefined> {
-  // const res = await fetch(`${API_BASE}/api/organizations/${id}`, {
-  //   next: { revalidate: 86400 }
-  // });
-  // return res.json();
-  return sisterOrganizations.find((org) => org.id === id);
-}
 
-// ── Photo Albums ──
+// ── Media ──
 export async function getPhotoAlbums(): Promise<PhotoAlbum[]> {
-  // const res = await fetch(`${API_BASE}/api/albums`, { next: { revalidate: 3600 } });
-  // return res.json();
   return photoAlbums;
 }
 
@@ -134,77 +129,57 @@ export async function getPhotosForAlbum(albumId: string): Promise<Photo[]> {
   return getAlbumPhotos(albumId);
 }
 
-// ── Videos ──
 export async function getVideos(): Promise<Video[]> {
-  // const res = await fetch(`${API_BASE}/api/videos`, { next: { revalidate: 3600 } });
-  // return res.json();
   return videos;
 }
 
-export async function getStaff(): Promise<Staff[]> {
-  // const res = await fetch(`${API_BASE}/api/staff`, { next: { revalidate: 3600 } });
-  // return res.json();
-  return staff.sort((a, b) => a.order - b.order);
+// ── Sister Organizations ──
+export async function getOrganizations(): Promise<Organization[]> {
+  return sisterOrganizations;
+}
+
+export async function getOrganizationBySlug(
+  slug: string,
+): Promise<Organization | undefined> {
+  return sisterOrganizations.find((org) => org.slug === slug);
+}
+
+export async function getOrganizationById(
+  id: number,
+): Promise<Organization | undefined> {
+  return sisterOrganizations.find((org) => org.id === id);
 }
 
 export async function getOrganizationNews(orgId: number): Promise<OrgNews[]> {
-  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/news`, {
-  //   next: { revalidate: 300 }
-  // });
-  // return res.json();
-  return organizationNews.filter((news) => news.organizationId === orgId);
+  return sisterOrgNews.filter((news) => news.organizationId === orgId);
 }
 
 export async function getOrgNewsById(
   orgId: number,
-  newsId: string,
+  newsSlug: string,
 ): Promise<OrgNews | undefined> {
-  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/news/${newsId}`, {
-  //   next: { revalidate: 3600 }
-  // });
-  // return res.json();
-  return organizationNews.find(
-    (news) => news.organizationId === orgId && news.slug === newsId,
+  return sisterOrgNews.find(
+    (news) => news.organizationId === orgId && news.slug === newsSlug,
   );
 }
 
-// ── Organization Notices ──
 export async function getOrganizationNotices(
   orgId: number,
 ): Promise<OrgNotice[]> {
-  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/notices`, {
-  //   next: { revalidate: 60 }
-  // });
-  // return res.json();
-  return organizationNotices.filter(
-    (notice) => notice.organizationId === orgId,
-  );
+  return sisterOrgNotices.filter((notice) => notice.organizationId === orgId);
 }
 
 export async function getOrgNoticeById(
   orgId: number,
-  noticeId: string,
+  noticeSlug: string,
 ): Promise<OrgNotice | undefined> {
-  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/notices/${noticeId}`, {
-  //   next: { revalidate: 3600 }
-  // });
-  // return res.json();
-  return organizationNotices.find(
-    (notice) => notice.organizationId === orgId && notice.slug === noticeId,
+  return sisterOrgNotices.find(
+    (notice) => notice.organizationId === orgId && notice.slug === noticeSlug,
   );
 }
 
-// ── Organization FAQs ──
 export async function getOrganizationFaqs(orgId: number): Promise<OrgFaq[]> {
-  // const res = await fetch(`${API_BASE}/api/organizations/${orgId}/faqs`, {
-  //   next: { revalidate: 86400 }
-  // });
-  // return res.json();
-  return organizationFaqs.filter((faq) => faq.organizationId === orgId);
-}
-
-export async function getCNIJourney(): Promise<JourneyMilestone[]> {
-  return cniJourney;
+  return sisterOrgFaqs.filter((faq) => faq.organizationId === orgId);
 }
 
 // ── Other Organizations ──
@@ -216,4 +191,40 @@ export async function getOtherOrganizationBySlug(
   slug: string,
 ): Promise<OtherOrganization | undefined> {
   return otherOrganizations.find((org) => org.slug === slug);
+}
+
+export async function getOtherOrganizationById(
+  id: number,
+): Promise<OtherOrganization | undefined> {
+  return otherOrganizations.find((org) => org.id === id);
+}
+
+export async function getOtherOrgNews(orgId: number): Promise<OrgNews[]> {
+  return otherOrgNews.filter((news) => news.organizationId === orgId);
+}
+
+export async function getOtherOrgNewsById(
+  orgId: number,
+  newsSlug: string,
+): Promise<OrgNews | undefined> {
+  return otherOrgNews.find(
+    (news) => news.organizationId === orgId && news.slug === newsSlug,
+  );
+}
+
+export async function getOtherOrgNotices(orgId: number): Promise<OrgNotice[]> {
+  return otherOrgNotices.filter((notice) => notice.organizationId === orgId);
+}
+
+export async function getOtherOrgNoticeById(
+  orgId: number,
+  noticeSlug: string,
+): Promise<OrgNotice | undefined> {
+  return otherOrgNotices.find(
+    (notice) => notice.organizationId === orgId && notice.slug === noticeSlug,
+  );
+}
+
+export async function getOtherOrgFaqs(orgId: number): Promise<OrgFaq[]> {
+  return otherOrgFaqs.filter((faq) => faq.organizationId === orgId);
 }

@@ -174,7 +174,7 @@ export function AboutContent({ missions, team, stats, journey }: Props) {
         </div>
       </section>
 
-      {/* NEW: Our Journey Section */}
+      {/* ── Our Journey Section ── */}
       <section id="journey" className="py-20 lg:py-28 bg-white">
         <div className="max-w-7xl px-4 mx-auto sm:px-6 lg:px-8">
           <SectionHeader

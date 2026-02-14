@@ -139,7 +139,7 @@ export function Navbar() {
               ),
             )}
             <Link
-              href="#contact"
+              href="/contact"
               className={`ml-3 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 ${
                 scrolled
                   ? "bg-primary text-white hover:bg-primary-dark shadow-md shadow-primary/20"
@@ -192,9 +192,8 @@ export function Navbar() {
                 </div>
               ))}
               <Link
-                href="#contact"
-                onClick={() => setMobileOpen(false)}
-                className="block mt-3 px-4 py-3 bg-primary text-white text-center font-semibold rounded-lg hover:bg-primary-dark transition-colors"
+                href="/contact" // ← Make sure this goes to /contact
+                className="ml-3 px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 bg-white text-primary hover:bg-white/90 shadow-lg shadow-black/10"
               >
                 Contact Us
               </Link>

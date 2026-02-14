@@ -195,7 +195,7 @@ export interface JourneyMilestone {
   date: string;
   title: string;
   description: string;
-  images?: string[];
+  // images?: string[];
 }
 
 export type OtherOrganization = Organization;

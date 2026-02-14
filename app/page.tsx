@@ -1,4 +1,3 @@
-
 import { HeroCarousel } from "@/components/sections/HeroCarousel";
 import { StatsBar } from "@/components/sections/StatsBar";
 import { MessageSection } from "@/components/sections/MessageSection";
@@ -18,20 +17,31 @@ import {
   getFaqs,
   getStats,
 } from "@/lib/api";
+import api from "@/lib/axios";
 
 export default async function HomePage() {
-  const [heroSlides, messages, missions, notices, organizations, news, faqs, stats] =
-    await Promise.all([
-      getHeroSlides(),
-      getMessages(),
-      getMissions(),
-      getNotices(),
-      getOrganizations(),
-      getNews(),
-      getFaqs(),
-      getStats(),
-    ]);
+  const [
+    heroSlides,
+    messages,
+    missions,
+    notices,
+    organizations,
+    news,
+    faqs,
+    stats,
+  ] = await Promise.all([
+    getHeroSlides(),
+    getMessages(),
+    getMissions(),
+    getNotices(),
+    getOrganizations(),
+    getNews(),
+    getFaqs(),
+    getStats(),
+  ]);
 
+  // const getOrganizations = await api.get("/organization");
+  // console.log(getOrganizations.data);
   return (
     <main>
       <HeroCarousel slides={heroSlides} />
