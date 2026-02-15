@@ -1,5 +1,7 @@
 import type { Faq } from "@/lib/types";
+import api from "@/lib/axios";
 
+// Static fallback data
 export const faqs: Faq[] = [
   {
     id: 1,
@@ -32,3 +34,44 @@ export const faqs: Faq[] = [
       "You can stay updated about our events through our website, social media channels, or by subscribing to our newsletter. Both members and non-members can participate in most of our events and workshops.",
   },
 ];
+
+// API response type
+interface FaqApiResponse {
+  data: {
+    id: string;
+    question: string;
+    answer: string;
+  }[];
+  total: number;
+  per_page: number;
+  current_page: number;
+  last_page: number;
+  start: string;
+  offset: string;
+  count: number;
+}
+
+/**
+ * Fetches FAQs from the API.
+ * Falls back to static data if the API call fails or returns empty.
+ */
+export async function fetchFaqs(): Promise<Faq[]> {
+  try {
+    const response = await api.get<FaqApiResponse>("/api/faqs/null");
+    const json = response.data;
+
+    if (!json.data || json.data.length === 0) {
+      console.warn("FAQ API returned empty data, using fallback.");
+      return faqs;
+    }
+
+    return json.data.map((item, index) => ({
+      id: Number(item.id) || index + 1,
+      question: item.question,
+      answer: item.answer,
+    }));
+  } catch (error) {
+    console.error("Failed to fetch FAQs from API:", error);
+    return faqs;
+  }
+}

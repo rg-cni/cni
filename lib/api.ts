@@ -1,10 +1,10 @@
 // Import from organized data structure
-import { heroSlides } from "./data/cni/hero";
+import { heroSlides, fetchHeroSlides } from "./data/cni/hero";
 import { messages } from "./data/cni/messages";
 import { missions } from "./data/cni/missions";
 import { teamMembers, staff } from "./data/cni/team";
 import { stats, aboutStats } from "./data/cni/stats";
-import { faqs } from "./data/cni/faqs";
+import { faqs, fetchFaqs } from "./data/cni/faqs";
 import { cniJourney } from "./data/cni/journey";
 
 import { news, notices, newsNotices } from "./data/news-notices";
@@ -51,7 +51,7 @@ import type {
 
 // ── CNI Data ──
 export async function getHeroSlides(): Promise<HeroSlide[]> {
-  return heroSlides;
+  return fetchHeroSlides();
 }
 
 export async function getMessages(): Promise<Message[]> {
@@ -71,7 +71,7 @@ export async function getNotices(): Promise<Notice[]> {
 }
 
 export async function getFaqs(): Promise<Faq[]> {
-  return faqs;
+  return fetchFaqs();
 }
 
 export async function getStats(): Promise<Stat[]> {
