@@ -295,7 +295,7 @@ export function OtherOrgDetailContent({
                 description={`Recent developments from ${org.name}`}
               />
               <Link
-                href={`/organizations/sister/${org.slug}/news`}
+                href={`/organizations/other/${org.slug}/news`}
                 className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
               >
                 View All News
@@ -331,7 +331,7 @@ export function OtherOrgDetailContent({
                 description="Latest circulars and announcements"
               />
               <Link
-                href={`/organizations/sister/${org.slug}/notices`}
+                href={`/organizations/other/${org.slug}/notices`}
                 className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
               >
                 View All Notices
@@ -367,7 +367,7 @@ export function OtherOrgDetailContent({
                 description="Common inquiries about our services and operations"
               />
               <Link
-                href={`/organizations/sister/${org.slug}/faq`}
+                href={`/organizations/other/${org.slug}/faq`}
                 className="group inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-dark transition-all hover:shadow-lg"
               >
                 View All FAQs

@@ -3,9 +3,9 @@ import { PageHero } from "@/components/layout/PageHero";
 import {
   getOtherOrganizations,
   getOtherOrganizationBySlug,
-  getOrganizationNews,
-  getOrganizationNotices,
-  getOrganizationFaqs,
+  getOtherOrgNews,
+  getOtherOrgNotices,
+  getOtherOrgFaqs,
 } from "@/lib/api";
 import { OtherOrgDetailContent } from "./_components/OtherOrgDetailContent";
 
@@ -34,9 +34,9 @@ export default async function OtherOrgDetailPage({ params }: Props) {
   if (!org) notFound();
 
   const [news, notices, faqs] = await Promise.all([
-    getOrganizationNews(org.id),
-    getOrganizationNotices(org.id),
-    getOrganizationFaqs(org.id),
+    getOtherOrgNews(org.id),
+    getOtherOrgNotices(org.id),
+    getOtherOrgFaqs(org.id),
   ]);
 
   return (

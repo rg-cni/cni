@@ -73,8 +73,8 @@ export const otherOrgNotices: OrgNotice[] = [
 
   // ── Investment Board Nepal Notices ──
   {
-    id: "ibn-n1",
-    organizationId: 103,
+    id: "ADB-a1",
+    organizationId: 104,
     title: "Pre-Qualification Notice for Kathmandu-Tarai Expressway",
     summary: "International firms invited for mega infrastructure project.",
     content:
@@ -84,8 +84,8 @@ export const otherOrgNotices: OrgNotice[] = [
     slug: "expressway-prequalification-notice",
   },
   {
-    id: "ibn-n2",
-    organizationId: 103,
+    id: "ADB-a2",
+    organizationId: 104,
     title: "Investment Summit Registration Open",
     summary: "Register for Nepal Investment Summit 2025 by March 31.",
     content:
@@ -94,8 +94,39 @@ export const otherOrgNotices: OrgNotice[] = [
     slug: "investment-summit-registration",
   },
   {
-    id: "ibn-n3",
-    organizationId: 103,
+    id: "ADB-a3",
+    organizationId: 104,
+    title: "Fast-Track Investment Facility Guidelines",
+    summary: "New expedited approval process for qualified large investments.",
+    content:
+      "IBN announces new fast-track facility for investments exceeding $50 million in priority sectors (energy, infrastructure, manufacturing, tourism, ICT).\n\nBenefits:\n- Single-window clearance\n- 30-day approval timeline\n- Dedicated relationship manager\n- Regulatory facilitation support\n\nApplication portal opens March 1, 2025. Contact: fasttrack@ibn.gov.np",
+    date: "February 5, 2025",
+    slug: "fast-track-investment-facility",
+  },
+  {
+    id: "ADB-a4",
+    organizationId: 104,
+    title: "Pre-Qualification Notice for Kathmandu-Tarai Expressway",
+    summary: "International firms invited for mega infrastructure project.",
+    content:
+      "Investment Board Nepal invites pre-qualification applications from experienced international contractors for the Kathmandu-Tarai Expressway project (72.5 km, estimated cost $1.2 billion).\n\nEligibility:\n- Minimum 15 years experience in expressway construction\n- Completed similar projects worth $500M+\n- Financial capacity to undertake project\n\nSubmission deadline: April 15, 2025\nDocument fee: USD 10,000\nDetails: www.ibn.gov.np/projects",
+    date: "February 18, 2025",
+    isNew: true,
+    slug: "expressway-prequalification-notice",
+  },
+  {
+    id: "ADB-a5",
+    organizationId: 104,
+    title: "Investment Summit Registration Open",
+    summary: "Register for Nepal Investment Summit 2025 by March 31.",
+    content:
+      "Registration is now open for the Nepal Investment Summit 2025 (April 15-17). The summit offers:\n\n- Direct meetings with government officials\n- Project presentations and site visits\n- Networking with 500+ investors\n- Sector-specific breakout sessions\n\nEarly bird registration (before March 15): USD 500\nRegular registration: USD 750\n\nRegister at: investmentsummit.gov.np",
+    date: "February 12, 2025",
+    slug: "investment-summit-registration",
+  },
+  {
+    id: "ADB-a6",
+    organizationId: 104,
     title: "Fast-Track Investment Facility Guidelines",
     summary: "New expedited approval process for qualified large investments.",
     content:
