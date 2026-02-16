@@ -1,13 +1,41 @@
 "use client";
+import Link from "next/link";
 
-import { MapPin, Phone, Mail, ArrowUp, Facebook, Twitter, Linkedin, Youtube } from "lucide-react";
+import {
+  MapPin,
+  Phone,
+  Mail,
+  ArrowUp,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Youtube,
+} from "lucide-react";
 
-const quickLinks = ["About Us", "Our Team", "Membership", "Events", "Publications", "Career"];
-const resources = ["Annual Reports", "Newsletters", "Policy Papers", "Research", "Gallery", "Downloads"];
+const quickLinks = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
+  { label: "Our Team", href: "/about/team" },
+  { label: "News & Notices", href: "/news-notices" },
+  { label: "Organizations", href: "/organizations" },
+  { label: "Contact Us", href: "/contact" },
+];
+
+const resources = [
+  "Annual Reports",
+  "Newsletters",
+  "Policy Papers",
+  "Research",
+  "Gallery",
+  "Downloads",
+];
 
 export function Footer() {
   return (
-    <footer id="contact" className="bg-primary-dark text-white relative overflow-hidden">
+    <footer
+      id="contact"
+      className="bg-primary-dark text-white relative overflow-hidden"
+    >
       <div className="h-1 bg-gradient-to-r from-accent via-accent-light to-accent" />
       <div className="absolute top-0 right-0 w-96 h-96 bg-primary/30 rounded-full -translate-y-1/2 translate-x-1/2" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-primary/30 rounded-full translate-y-1/2 -translate-x-1/2" />
@@ -21,14 +49,17 @@ export function Footer() {
                 CNI
               </div>
               <div>
-                <p className="font-display font-bold text-sm">CNI Koshi Province</p>
+                <p className="font-display font-bold text-sm">
+                  CNI Koshi Province
+                </p>
                 <p className="text-[10px] text-white/50 tracking-wider uppercase">
                   Confederation of Nepalese Industries
                 </p>
               </div>
             </div>
             <p className="text-sm text-white/60 leading-relaxed mb-6">
-              Promoting industrial growth and fostering collaboration for a prosperous Koshi Province.
+              Promoting industrial growth and fostering collaboration for a
+              prosperous Koshi Province.
             </p>
             <div className="flex gap-3">
               {[Facebook, Twitter, Linkedin, Youtube].map((Icon, i) => (
@@ -45,13 +76,18 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-sm font-bold tracking-wider uppercase mb-6 text-accent">Quick Links</h4>
+            <h4 className="text-sm font-bold tracking-wider uppercase mb-6 text-accent">
+              Quick Links
+            </h4>
             <ul className="space-y-3">
               {quickLinks.map((link) => (
-                <li key={link}>
-                  <a href="#" className="text-sm text-white/60 hover:text-white hover:pl-2 transition-all duration-300">
-                    {link}
-                  </a>
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm text-white/60 hover:text-white hover:pl-2 transition-all duration-300"
+                  >
+                    {link.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -59,11 +95,16 @@ export function Footer() {
 
           {/* Resources */}
           <div>
-            <h4 className="text-sm font-bold tracking-wider uppercase mb-6 text-accent">Resources</h4>
+            <h4 className="text-sm font-bold tracking-wider uppercase mb-6 text-accent">
+              Resources
+            </h4>
             <ul className="space-y-3">
               {resources.map((link) => (
                 <li key={link}>
-                  <a href="#" className="text-sm text-white/60 hover:text-white hover:pl-2 transition-all duration-300">
+                  <a
+                    href="#"
+                    className="text-sm text-white/60 hover:text-white hover:pl-2 transition-all duration-300"
+                  >
                     {link}
                   </a>
                 </li>
@@ -73,11 +114,20 @@ export function Footer() {
 
           {/* Contact */}
           <div>
-            <h4 className="text-sm font-bold tracking-wider uppercase mb-6 text-accent">Contact Us</h4>
+            <h4 className="text-sm font-bold tracking-wider uppercase mb-6 text-accent">
+              Contact Us
+            </h4>
             <div className="space-y-4">
               <div className="flex items-start gap-3">
-                <MapPin size={18} className="flex-shrink-0 mt-0.5 text-accent" />
-                <p className="text-sm text-white/60">Biratnagar, Koshi Province<br />Nepal</p>
+                <MapPin
+                  size={18}
+                  className="flex-shrink-0 mt-0.5 text-accent"
+                />
+                <p className="text-sm text-white/60">
+                  Biratnagar, Koshi Province
+                  <br />
+                  Nepal
+                </p>
               </div>
               <div className="flex items-center gap-3">
                 <Phone size={18} className="flex-shrink-0 text-accent" />
@@ -94,7 +144,8 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="py-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
           <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} CNI Koshi Province. All rights reserved.
+            © {new Date().getFullYear()} CNI Koshi Province. All rights
+            reserved.
           </p>
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

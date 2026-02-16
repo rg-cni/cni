@@ -12,7 +12,7 @@ interface Props {
   items: NewsNoticeItem[];
 }
 
-const categories = ["All", "News", "Notice", "Announcement"] as const;
+const categories = ["All", "News", "Notice"] as const;
 export function NewsNoticesContent({ items }: Props) {
   const searchParams = useSearchParams();
   const filterParam = searchParams.get("filter");
@@ -40,7 +40,6 @@ export function NewsNoticesContent({ items }: Props) {
       const categoryMap: Record<string, (typeof categories)[number]> = {
         news: "News",
         notice: "Notice",
-        announcement: "Announcement",
       };
       const mappedCategory = categoryMap[filterParam.toLowerCase()];
       if (mappedCategory) {
@@ -137,40 +136,43 @@ export function NewsNoticesContent({ items }: Props) {
                 <NewsNoticeCard key={item.id} item={item} index={i} />
               ) : (
                 // List view
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.06, duration: 0.4 }}
-                  className="group flex gap-6 bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-primary/10 transition-all duration-300"
+                <Link
+                  href={`/news-notices/${item.category.toLowerCase()}/${item.slug ?? item.id}`}
                 >
-                  {item.image && (
-                    <div className="relative overflow-hidden w-48 flex-shrink-0">
-                      <Image
-                        src={item.image}
-                        alt={item.title}
-                        width={192}
-                        height={192}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                      />
+                  <motion.div
+                    key={item.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: i * 0.06, duration: 0.4 }}
+                    className="group flex gap-6 bg-white rounded-2xl border border-gray-100 overflow-hidden hover:shadow-lg hover:border-primary/10 transition-all duration-300"
+                  >
+                    {item.image && (
+                      <div className="relative overflow-hidden w-48 flex-shrink-0">
+                        <Image
+                          src={item.image}
+                          alt={item.title}
+                          width={192}
+                          height={192}
+                          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                        />
+                      </div>
+                    )}
+                    <div className="flex flex-col justify-center py-5 pr-6 gap-2 flex-1">
+                      <span className="text-xs font-bold text-accent uppercase tracking-wider">
+                        {item.category}
+                      </span>
+                      <div className="font-bold text-gray-800 group-hover:text-primary transition-colors leading-snug">
+                        {item.title}
+                      </div>
+                      <p className="text-sm text-text-muted line-clamp-2">
+                        {item.summary}
+                      </p>
+                      <p className="text-xs text-text-muted mt-1">
+                        {item.date}
+                      </p>
                     </div>
-                  )}
-                  <div className="flex flex-col justify-center py-5 pr-6 gap-2 flex-1">
-                    <span className="text-xs font-bold text-accent uppercase tracking-wider">
-                      {item.category}
-                    </span>
-                    <Link
-                      href={`/news-notices/${item.category.toLowerCase()}/${item.slug ?? item.id}`}
-                      className="font-bold text-gray-800 group-hover:text-primary transition-colors leading-snug"
-                    >
-                      {item.title}
-                    </Link>
-                    <p className="text-sm text-text-muted line-clamp-2">
-                      {item.summary}
-                    </p>
-                    <p className="text-xs text-text-muted mt-1">{item.date}</p>
-                  </div>
-                </motion.div>
+                  </motion.div>
+                </Link>
               ),
             )}
           </div>
